@@ -127,5 +127,15 @@
       "nhanXet": ""
     }
   ],
-  "lichSuRutTien": []
+  "lichSuRutTien": [
+    {
+      "id": "RT1001",
+      "ngay": "2026-11-05 16:40:00",
+      "nganHang": "MBBank",
+      "soTaiKhoan": "0912345678",
+      "chuTaiKhoan": "TRUONG TRONG NHAN",
+      "soTien": 200000,
+      "trangThai": "Đã chuyển khoản"
+    }
+  ]
 }

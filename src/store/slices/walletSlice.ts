@@ -121,6 +121,17 @@ const initialState = {
       nhanXet: '',
     },
   ],
+  lichSuRutTien: [
+    {
+      id: 'RT1001',
+      ngay: '2026-11-05 16:40:00',
+      nganHang: 'MBBank',
+      soTaiKhoan: '0912345678',
+      chuTaiKhoan: 'TRUONG TRONG NHAN',
+      soTien: 200000,
+      trangThai: 'Đã chuyển khoản',
+    },
+  ],
 };
 
 const walletSlice = createSlice({
@@ -168,8 +179,38 @@ const walletSlice = createSlice({
       state.soDu.taiKhoan -= action.payload.phiTai;
       state.codeDaMua.unshift(action.payload);
     },
+    // tao yeu cau rut tien va tru tien kha dung
+    rutTien: (state, action: PayloadAction<any>) => {
+      const { nganHang, soTaiKhoan, chuTaiKhoan, soTien } = action.payload;
+      state.soDu.khaDung -= soTien;
+      state.soDu.taiKhoan -= soTien;
+
+      const d = new Date();
+      const ngayTao = d.toLocaleDateString('vi-VN') + ' ' + d.toLocaleTimeString('vi-VN');
+
+      state.lichSuRutTien.unshift({
+        id: 'RT' + (state.lichSuRutTien.length + 1001),
+        ngay: ngayTao,
+        nganHang: nganHang,
+        soTaiKhoan: soTaiKhoan,
+        chuTaiKhoan: chuTaiKhoan,
+        soTien: soTien,
+        trangThai: 'Chờ duyệt',
+      });
+    },
+    // huy yeu cau rut tien dang cho duyet va hoan tien lai vi
+    huyRutTien: (state, action: PayloadAction<string>) => {
+      for (let i = 0; i < state.lichSuRutTien.length; i++) {
+        if (state.lichSuRutTien[i].id === action.payload && state.lichSuRutTien[i].trangThai === 'Chờ duyệt') {
+          state.lichSuRutTien[i].trangThai = 'Đã hủy';
+          state.soDu.khaDung += state.lichSuRutTien[i].soTien;
+          state.soDu.taiKhoan += state.lichSuRutTien[i].soTien;
+          break;
+        }
+      }
+    },
   },
 });
 
-export const { napTien, capNhatSdt, danhGiaCode, muaCode } = walletSlice.actions;
+export const { napTien, capNhatSdt, danhGiaCode, muaCode, rutTien, huyRutTien } = walletSlice.actions;
 export default walletSlice.reducer;
