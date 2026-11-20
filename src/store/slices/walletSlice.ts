@@ -162,6 +162,17 @@ const walletSlice = createSlice({
       state.thanhVien.sdt = action.payload;
       state.daCapNhatSdt = true;
     },
+    // cap nhat ho ten va sdt ca nhan
+    capNhatThongTin: (state, action: PayloadAction<any>) => {
+      const { hoTen, sdt } = action.payload;
+      if (hoTen) {
+        state.thanhVien.hoTen = hoTen;
+      }
+      if (sdt) {
+        state.thanhVien.sdt = sdt;
+        state.daCapNhatSdt = true;
+      }
+    },
     // luu danh gia sao cho code da mua
     danhGiaCode: (state, action: PayloadAction<any>) => {
       const { id, soSao, nhanXet } = action.payload;
@@ -212,5 +223,5 @@ const walletSlice = createSlice({
   },
 });
 
-export const { napTien, capNhatSdt, danhGiaCode, muaCode, rutTien, huyRutTien } = walletSlice.actions;
+export const { napTien, capNhatSdt, capNhatThongTin, danhGiaCode, muaCode, rutTien, huyRutTien } = walletSlice.actions;
 export default walletSlice.reducer;

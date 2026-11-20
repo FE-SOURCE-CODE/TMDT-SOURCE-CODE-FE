@@ -5,6 +5,7 @@ import DashboardPage from './pages/dashboard/DashboardPage';
 import DepositHistoryPage from './pages/deposit/DepositHistoryPage';
 import PurchasedCodesPage from './pages/purchased/PurchasedCodesPage';
 import WithdrawPage from './pages/withdraw/WithdrawPage';
+import ProfilePage from './pages/profile/ProfilePage';
 import DepositQrModal from './components/DepositQrModal';
 import ProductDetailPage from './pages/product/ProductDetailPage';
 
@@ -71,6 +72,7 @@ function App() {
               <Route path="/dashboard/lich-su-nap" element={<DepositHistoryPage />} />
               <Route path="/dashboard/code-da-mua" element={<PurchasedCodesPage />} />
               <Route path="/dashboard/rut-tien" element={<WithdrawPage />} />
+              <Route path="/dashboard/thong-tin" element={<ProfilePage />} />
               <Route path="/code/:maCode" element={<ProductDetailPage />} />
               <Route path="/detail/:maCode" element={<ProductDetailPage />} />
               <Route path="*" element={<Navigate to="/dashboard" replace />} />
