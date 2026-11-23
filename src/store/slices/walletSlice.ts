@@ -132,6 +132,38 @@ const initialState = {
       trangThai: 'Đã chuyển khoản',
     },
   ],
+  codeYeuThich: [
+    {
+      id: 'CODE202',
+      maCode: 'TC36495',
+      tenCode: 'Đồ án Quản Lý Thư Viện C# WinForm + SQL Server',
+      danhMuc: 'Phần mềm',
+      ngonNgu: 'Visual C#',
+      anh: '/favicon.png',
+      phiTai: 150000,
+      nguoiBan: 'TÙNG DƯƠNG',
+    },
+    {
+      id: 'CODE203',
+      maCode: 'TC40012',
+      tenCode: 'Game Flappy Bird Unity 2D có hướng dẫn',
+      danhMuc: 'Game',
+      ngonNgu: 'Unity',
+      anh: '/favicon.png',
+      phiTai: 0,
+      nguoiBan: 'NHÂN TRƯƠNG',
+    },
+    {
+      id: 'CODE204',
+      maCode: 'TC51208',
+      tenCode: 'Source code Web Bán Điện Thoại Spring Boot + MySQL',
+      danhMuc: 'Website',
+      ngonNgu: 'Java/JSP',
+      anh: '/favicon.png',
+      phiTai: 300000,
+      nguoiBan: 'TÙNG DƯƠNG',
+    },
+  ],
 };
 
 const walletSlice = createSlice({
@@ -220,8 +252,18 @@ const walletSlice = createSlice({
         }
       }
     },
+    // xoa code khoi danh sach yeu thich
+    boYeuThich: (state, action: PayloadAction<string>) => {
+      const dsMoi = [];
+      for (let i = 0; i < state.codeYeuThich.length; i++) {
+        if (state.codeYeuThich[i].maCode !== action.payload) {
+          dsMoi.push(state.codeYeuThich[i]);
+        }
+      }
+      state.codeYeuThich = dsMoi;
+    },
   },
 });
 
-export const { napTien, capNhatSdt, capNhatThongTin, danhGiaCode, muaCode, rutTien, huyRutTien } = walletSlice.actions;
+export const { napTien, capNhatSdt, capNhatThongTin, danhGiaCode, muaCode, rutTien, huyRutTien, boYeuThich } = walletSlice.actions;
 export default walletSlice.reducer;
