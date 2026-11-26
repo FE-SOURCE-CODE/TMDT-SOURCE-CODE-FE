@@ -53,6 +53,12 @@ body{
     font-size: 11px;
     color: #6c757d;
   }
+
+  .active-menu{
+    background-color: #fdf2f2;
+    border-left: 3px solid $primary-color !important;
+    color: $primary-color;
+  }
 }
 
 .dashboard-content{

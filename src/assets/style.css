@@ -38,6 +38,11 @@ body {
   font-size: 11px;
   color: #6c757d;
 }
+.dashboard-sidebar .active-menu {
+  background-color: #fdf2f2;
+  border-left: 3px solid #d9534f !important;
+  color: #d9534f;
+}
 
 .dashboard-content .alert-custom {
   background-color: #fff3cd;
