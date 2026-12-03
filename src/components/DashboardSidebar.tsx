@@ -90,7 +90,7 @@ function DashboardSidebar() {
             </div>
           </Link>
 
-          <Link to="/dashboard" className="list-group-item list-group-item-action d-flex align-items-center border-0 px-2 py-2">
+          <Link to="/dashboard/doanh-thu" className="list-group-item list-group-item-action d-flex align-items-center border-0 px-2 py-2">
             <i className="bi bi-graph-up-arrow text-danger me-2 fs-5"></i>
             <div>
               <div className="fw-semibold">Doanh thu bán code</div>

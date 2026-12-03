@@ -312,3 +312,25 @@ body{
 .nen-modal{
   background-color: rgba(0, 0, 0, 0.5);
 }
+
+.sales-revenue{
+  .the-do{
+    border-left: 4px solid $primary-color !important;
+  }
+
+  // 2 thẻ còn lại giống thẻ đỏ, chỉ khác màu viền
+  .the-cam{
+    @extend .the-do;
+    border-left-color: $color-orange !important;
+  }
+
+  .the-xanh{
+    @extend .the-do;
+    border-left-color: $color-green !important;
+  }
+
+  .so-tien{
+    font-size: 14px + 6px;
+    font-weight: bold;
+  }
+}

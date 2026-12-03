@@ -8,6 +8,7 @@ import DepositQrModal from './components/DepositQrModal';
 import ProductDetailPage from './pages/product/ProductDetailPage';
 import UploadCodePage from './pages/seller/UploadCodePage';
 import MyUploadsPage from './pages/seller/MyUploadsPage';
+import SalesRevenuePage from './pages/seller/SalesRevenuePage';
 
 function App() {
   const [showDepositModal, setShowDepositModal] = useState(false);
@@ -75,6 +76,7 @@ function App() {
               <Route path="/detail/:maCode" element={<ProductDetailPage />} />
               <Route path="/dashboard/dang-ban" element={<UploadCodePage />} />
               <Route path="/dashboard/code-upload" element={<MyUploadsPage />} />
+              <Route path="/dashboard/doanh-thu" element={<SalesRevenuePage />} />
               <Route path="*" element={<Navigate to="/dashboard" replace />} />
             </Routes>
           </div>
