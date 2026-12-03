@@ -86,7 +86,35 @@ const initialState = {
       lyDoTuChoi: 'Thiếu ảnh demo và cam kết hỗ trợ',
     },
   ],
-  lichSuBan: [],
+  lichSuBan: [
+    {
+      id: 'BAN001',
+      maCode: 'TC50001',
+      tenCode: 'Website Bán Sách Online PHP & MySQL Có Trang Quản Trị',
+      maNguoiMua: 'tco185102',
+      nguoiMua: 'Trần Minh Khoa',
+      ngayBan: '2026-11-05 10:12:40',
+      phiTai: 200000,
+    },
+    {
+      id: 'BAN002',
+      maCode: 'TC50001',
+      tenCode: 'Website Bán Sách Online PHP & MySQL Có Trang Quản Trị',
+      maNguoiMua: 'tco185104',
+      nguoiMua: 'Phạm Quốc Bảo',
+      ngayBan: '2026-11-12 21:03:15',
+      phiTai: 200000,
+    },
+    {
+      id: 'BAN003',
+      maCode: 'TC50001',
+      tenCode: 'Website Bán Sách Online PHP & MySQL Có Trang Quản Trị',
+      maNguoiMua: 'tco185107',
+      nguoiMua: 'Đặng Gia Huy',
+      ngayBan: '2026-11-20 08:47:02',
+      phiTai: 200000,
+    },
+  ],
 };
 
 const sellerSlice = createSlice({
