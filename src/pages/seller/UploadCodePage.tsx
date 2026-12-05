@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
+import { RootState } from '../../store/store';
 import { themCodeUpload } from '../../store/slices/sellerSlice';
 
 function UploadCodePage() {
@@ -22,6 +23,8 @@ function UploadCodePage() {
   const [huongDanCaiDat, setHuongDanCaiDat] = useState('');
 
   const dispatch = useDispatch();
+  // code đăng lên phải biết của thành viên nào để trang quản trị hiện người upload
+  const maThanhVien = useSelector((state: RootState) => state.wallet.thanhVien.maThanhVien);
   // chỉ báo một lỗi mỗi lần: loiTruong là tên ô đang sai để tô đỏ đúng ô đó
   const [loiTruong, setLoiTruong] = useState('');
   const [thongBaoLoi, setThongBaoLoi] = useState('');
@@ -149,6 +152,7 @@ function UploadCodePage() {
         huongDanCaiDat: huongDanCaiDat.split('\n').filter((dong) => dong.trim() !== ''),
         ngayDang: new Date().toLocaleString('sv-SE'),
         luotTai: 0,
+        maNguoiBan: maThanhVien,
       })
     );
 
