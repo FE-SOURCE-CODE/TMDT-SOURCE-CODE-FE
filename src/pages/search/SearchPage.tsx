@@ -50,7 +50,7 @@ function SearchPage() {
             <nav className="mb-3 small">
                 <ol className="breadcrumb mb-0">
                     <li className="breadcrumb-item">
-                        <Link to="/" className="text-decoration-none text-muted">
+                        <Link to="/trang-chu" className="text-decoration-none text-muted">
                             <i className="bi bi-house-door-fill me-1"></i>Trang chủ
                         </Link>
                     </li>
