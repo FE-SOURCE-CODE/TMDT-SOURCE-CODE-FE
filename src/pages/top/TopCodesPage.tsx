@@ -70,8 +70,43 @@ function TopCodesPage() {
                     <li className="breadcrumb-item active">Bảng xếp hạng TOP CODE</li>
                 </ol>
             </nav>
+            <h5 className="fw-bold text-danger text-uppercase mb-3 pb-2 border-bottom">
+                <i className="bi bi-trophy-fill me-2"></i>Top 20 code tải nhiều nhất tháng
+            </h5>
 
-
+            <div className="card shadow-sm border-0 p-3">
+                <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 small">
+                    <div className="d-flex align-items-center gap-2">
+                        Hiển thị
+                        <select
+                            className="form-select form-select-sm w-auto"
+                            value={size}
+                            onChange={(e) => {
+                                setSize(Number(e.target.value));
+                                setPg(1);
+                            }}
+                        >
+                            <option value={5}>5</option>
+                            <option value={10}>10</option>
+                            <option value={20}>20</option>
+                        </select>
+                        mục
+                    </div>
+                    <div className="d-flex align-items-center gap-2">
+                        Tìm kiếm:
+                        <input
+                            type="text"
+                            className="form-control form-control-sm"
+                            placeholder="Tên, mã code, ngôn ngữ..."
+                            value={kw}
+                            onChange={(e) => {
+                                setKw(e.target.value);
+                                setPg(1);
+                            }}
+                        />
+                    </div>
+                </div>
+            </div>
         </div>
     );
 }
