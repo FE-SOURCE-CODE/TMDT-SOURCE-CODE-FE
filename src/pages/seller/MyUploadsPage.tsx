@@ -6,7 +6,10 @@ import { doiGiaCode, xoaCodeUpload } from '../../store/slices/sellerSlice';
 
 function MyUploadsPage() {
   const dispatch = useDispatch();
-  const danhSachUpload = useSelector((state: RootState) => state.seller.danhSachUpload);
+  const maThanhVien = useSelector((state: RootState) => state.wallet.thanhVien.maThanhVien);
+  const tatCaUpload = useSelector((state: RootState) => state.seller.danhSachUpload);
+  // danh sách có cả code của thành viên khác nên chỉ lấy code của mình
+  const danhSachUpload = tatCaUpload.filter((code) => code.maNguoiBan === maThanhVien);
 
   const [tabDangChon, setTabDangChon] = useState('Tất cả');
   const [tuKhoa, setTuKhoa] = useState('');
