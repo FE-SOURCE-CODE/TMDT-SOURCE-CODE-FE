@@ -106,6 +106,52 @@ function TopCodesPage() {
                         />
                     </div>
                 </div>
+                <div className="table-responsive">
+                    <table className="table table-bordered table-hover align-middle small tbl-top">
+                        <thead className="table-light">
+                        <tr>
+                            <th className="text-center">Hạng</th>
+                            <th>Ảnh</th>
+                            <th>Mã code</th>
+                            <th>Tên source code</th>
+                            <th>Ngôn ngữ</th>
+                            <th className="sortable" onClick={() => bamCot('luotTai')}>Lượt tải{mui('luotTai')}</th>
+                            <th className="sortable" onClick={() => bamCot('phiTai')}>Giá bán{mui('phiTai')}</th>
+                            <th className="sortable" onClick={() => bamCot('diemSao')}>Điểm sao{mui('diemSao')}</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {hienThi.map((c) => (
+                            <tr key={c.id}>
+                                <td className="text-center">
+                                    <span className={c.hang <= 3 ? 'badge bg-danger' : 'badge bg-secondary'}>{c.hang}</span>
+                                </td>
+                                <td>
+                                    <img src={c.anh} alt={c.maCode} className="anh-bang" />
+                                </td>
+                                <td className="fw-bold text-success">{c.maCode}</td>
+                                <td>
+                                    <Link to={'/code/' + c.maCode} className="text-dark text-decoration-none fw-bold">
+                                        {c.tenCode}
+                                    </Link>
+                                </td>
+                                <td>{c.ngonNgu}</td>
+                                <td className="fw-bold">{c.luotTai}</td>
+                                <td className="text-danger fw-bold">{fmtGia(c.phiTai)}</td>
+                                <td className="text-warning">
+                                    {sao(c.diemSao)} <span className="text-muted">{c.diemSao}</span>
+                                </td>
+                            </tr>
+                        ))}
+                        {hienThi.length === 0 && (
+                            <tr>
+                                <td colSpan={8} className="text-center text-muted py-4">Không tìm thấy dữ liệu phù hợp</td>
+                            </tr>
+                        )}
+                        </tbody>
+                    </table>
+                </div>
+
             </div>
         </div>
     );
