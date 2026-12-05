@@ -151,7 +151,24 @@ function TopCodesPage() {
                         </tbody>
                     </table>
                 </div>
-
+                <div className="d-flex flex-wrap justify-content-between align-items-center small">
+          <span>
+            Hiển thị {tong === 0 ? 0 : bd + 1} đến {Math.min(bd + size, tong)} trong {tong} mục
+          </span>
+                    <ul className="pagination pagination-sm mb-0">
+                        <li className={trang === 1 ? 'page-item disabled' : 'page-item'}>
+                            <button className="page-link" onClick={() => setPg(trang - 1)}>Trước</button>
+                        </li>
+                        {dsTrang.map((p) => (
+                            <li key={p} className={p === trang ? 'page-item active' : 'page-item'}>
+                                <button className="page-link" onClick={() => setPg(p)}>{p}</button>
+                            </li>
+                        ))}
+                        <li className={trang === tongTrang ? 'page-item disabled' : 'page-item'}>
+                            <button className="page-link" onClick={() => setPg(trang + 1)}>Sau</button>
+                        </li>
+                    </ul>
+                </div>
             </div>
         </div>
     );
