@@ -334,3 +334,17 @@ body{
     font-weight: bold;
   }
 }
+
+.admin-page{
+  .o-doanh-thu{
+    background-color: $bg-body;
+    border: 1px solid $border-color;
+    border-radius: 4px;
+    padding: 12px 15px;
+  }
+
+  .so-lon{
+    font-size: 22px;
+    font-weight: bold;
+  }
+}
