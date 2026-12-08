@@ -347,4 +347,26 @@ body{
     font-size: 22px;
     font-weight: bold;
   }
+
+  .o-tim-kiem{
+    width: 240px;
+    border-radius: 20px;
+  }
+
+  .nav-tabs .nav-link{
+    color: $primary-color;
+    font-weight: bold;
+  }
+
+  .nav-tabs .nav-link.active{
+    color: #333;
+  }
+
+  .anh-nho{
+    width: 48px;
+    height: 36px;
+    object-fit: cover;
+    border: 1px solid $border-color;
+    border-radius: 4px;
+  }
 }

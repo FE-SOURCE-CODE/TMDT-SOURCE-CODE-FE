@@ -19,8 +19,15 @@ const detailSlice = createSlice({
         state.danhSachYeuThich.push(action.payload);
       }
     },
+    // admin huy hoac mo lai code, code cao ve chua co trang thai nen them vao luc doi
+    doiTrangThaiCode: (state, action: PayloadAction<any>) => {
+      const code: any = state.danhSachCode.find((item) => item.maCode === action.payload.maCode);
+      if (code) {
+        code.trangThai = action.payload.trangThai;
+      }
+    },
   },
 });
 
-export const { doiYeuThich } = detailSlice.actions;
+export const { doiYeuThich, doiTrangThaiCode } = detailSlice.actions;
 export default detailSlice.reducer;

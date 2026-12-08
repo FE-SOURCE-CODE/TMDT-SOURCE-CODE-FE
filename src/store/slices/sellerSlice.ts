@@ -25,8 +25,22 @@ const sellerSlice = createSlice({
     xoaCodeUpload: (state, action: PayloadAction<string>) => {
       state.danhSachUpload = state.danhSachUpload.filter((item) => item.maCode !== action.payload);
     },
+    // admin duyệt thì code được đăng bán, xóa luôn lý do từ chối cũ nếu có
+    duyetCodeUpload: (state, action: PayloadAction<string>) => {
+      const code = state.danhSachUpload.find((item) => item.maCode === action.payload);
+      if (code) {
+        code.trangThai = 'Đang đăng bán';
+        code.lyDoTuChoi = '';
+      }
+    },
+    doiTrangThaiUpload: (state, action: PayloadAction<any>) => {
+      const code = state.danhSachUpload.find((item) => item.maCode === action.payload.maCode);
+      if (code) {
+        code.trangThai = action.payload.trangThai;
+      }
+    },
   },
 });
 
-export const { themCodeUpload, doiGiaCode, xoaCodeUpload } = sellerSlice.actions;
+export const { themCodeUpload, doiGiaCode, xoaCodeUpload, duyetCodeUpload, doiTrangThaiUpload } = sellerSlice.actions;
 export default sellerSlice.reducer;

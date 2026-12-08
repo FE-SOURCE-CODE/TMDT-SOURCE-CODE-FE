@@ -15,8 +15,11 @@ function ProductDetailPage() {
   const danhSachCode = detail?.danhSachCode || [];
   const danhSachYeuThich = detail?.danhSachYeuThich || [];
 
-  // tim code theo ma tren duong dan
-  const code = danhSachCode.find((item) => item.maCode === maCode);
+  const danhSachUpload = useSelector((state: any) => state?.seller?.danhSachUpload) || [];
+
+  // tim code theo ma tren duong dan, code thanh vien dang ban khong co trong products.json nen tim them o sellerSlice
+  const code =
+    danhSachCode.find((item) => item.maCode === maCode) || danhSachUpload.find((item) => item.maCode === maCode);
   const daYeuThich = danhSachYeuThich.includes(maCode);
 
   // khong tim thay code
