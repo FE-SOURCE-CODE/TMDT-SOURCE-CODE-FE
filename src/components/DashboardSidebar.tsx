@@ -66,7 +66,7 @@ function DashboardSidebar() {
           Quản lý
         </div>
         <div className="list-group list-group-flush small">
-          <Link to="/dashboard" className="list-group-item list-group-item-action d-flex align-items-center border-0 px-2 py-2">
+          <Link to="/dashboard/code-upload" className="list-group-item list-group-item-action d-flex align-items-center border-0 px-2 py-2">
             <i className="bi bi-cloud-arrow-up-fill text-info me-2 fs-5"></i>
             <div>
               <div className="fw-semibold">Code upload</div>
@@ -90,7 +90,7 @@ function DashboardSidebar() {
             </div>
           </Link>
 
-          <Link to="/dashboard" className="list-group-item list-group-item-action d-flex align-items-center border-0 px-2 py-2">
+          <Link to="/dashboard/doanh-thu" className="list-group-item list-group-item-action d-flex align-items-center border-0 px-2 py-2">
             <i className="bi bi-graph-up-arrow text-danger me-2 fs-5"></i>
             <div>
               <div className="fw-semibold">Doanh thu bán code</div>
@@ -111,6 +111,38 @@ function DashboardSidebar() {
             <div>
               <div className="fw-semibold">Rút tiền</div>
               <div className="sub-text">Về tài khoản ngân hàng</div>
+            </div>
+          </Link>
+        </div>
+      </div>
+
+      {/* quan tri danh cho admin */}
+      <div className="mt-3">
+        <div className="text-muted small fw-bold px-2 mb-2 text-uppercase">
+          Quản trị
+        </div>
+        <div className="list-group list-group-flush small">
+          <Link to="/dashboard/quan-tri/thong-ke" className="list-group-item list-group-item-action d-flex align-items-center border-0 px-2 py-2">
+            <i className="bi bi-bar-chart-fill text-danger me-2 fs-5"></i>
+            <div>
+              <div className="fw-semibold">Thống kê bán hàng</div>
+              <div className="sub-text">Số lượng bán và doanh thu</div>
+            </div>
+          </Link>
+
+          <Link to="/dashboard/quan-tri/san-pham" className="list-group-item list-group-item-action d-flex align-items-center border-0 px-2 py-2">
+            <i className="bi bi-box-seam-fill text-primary me-2 fs-5"></i>
+            <div>
+              <div className="fw-semibold">Quản lý sản phẩm</div>
+              <div className="sub-text">Duyệt và danh sách source code</div>
+            </div>
+          </Link>
+
+          <Link to="/dashboard/quan-tri/khach-hang" className="list-group-item list-group-item-action d-flex align-items-center border-0 px-2 py-2">
+            <i className="bi bi-people-fill text-success me-2 fs-5"></i>
+            <div>
+              <div className="fw-semibold">Quản lý khách hàng</div>
+              <div className="sub-text">Thành viên của web</div>
             </div>
           </Link>
         </div>
