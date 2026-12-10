@@ -11,6 +11,7 @@ import MyUploadsPage from './pages/seller/MyUploadsPage';
 import SalesRevenuePage from './pages/seller/SalesRevenuePage';
 import AdminStatsPage from './pages/admin/AdminStatsPage';
 import AdminProductsPage from './pages/admin/AdminProductsPage';
+import AdminCustomersPage from './pages/admin/AdminCustomersPage';
 
 function App() {
   const [showDepositModal, setShowDepositModal] = useState(false);
@@ -81,6 +82,7 @@ function App() {
               <Route path="/dashboard/doanh-thu" element={<SalesRevenuePage />} />
               <Route path="/dashboard/quan-tri/thong-ke" element={<AdminStatsPage />} />
               <Route path="/dashboard/quan-tri/san-pham" element={<AdminProductsPage />} />
+              <Route path="/dashboard/quan-tri/khach-hang" element={<AdminCustomersPage />} />
               <Route path="*" element={<Navigate to="/dashboard" replace />} />
             </Routes>
           </div>
