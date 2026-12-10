@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../store/store';
-import { duyetCodeUpload, doiTrangThaiUpload } from '../../store/slices/sellerSlice';
+import { duyetCodeUpload, tuChoiCodeUpload, doiTrangThaiUpload } from '../../store/slices/sellerSlice';
 import { doiTrangThaiCode } from '../../store/slices/detailSlice';
 
 function AdminProductsPage() {
@@ -15,6 +15,20 @@ function AdminProductsPage() {
   const [tuKhoa, setTuKhoa] = useState('');
   const [trangHienTai, setTrangHienTai] = useState(1);
   const soDongMoiTrang = 10;
+
+  // code đang bị từ chối, null là chưa mở khung chọn lý do
+  const [codeTuChoi, setCodeTuChoi] = useState(null);
+  const [lyDoChon, setLyDoChon] = useState('');
+  const [lyDoKhac, setLyDoKhac] = useState('');
+  const [loiTuChoi, setLoiTuChoi] = useState('');
+
+  const cacLyDo = [
+    'Nội dung mô tả sai',
+    'Không phải sản phẩm source code',
+    'Thiếu ảnh demo',
+    'Link tải không dùng được',
+    'Trùng code đã có trên web',
+  ];
 
   // code thành viên chỉ lưu mã người bán, tìm tên trong danh sách thành viên
   const tenThanhVien = (maThanhVien) => {
@@ -61,6 +75,28 @@ function AdminProductsPage() {
   const trang = trangHienTai > tongSoTrang ? 1 : trangHienTai;
   const viTriDau = (trang - 1) * soDongMoiTrang;
   const danhSachTrang = danhSachLoc.slice(viTriDau, viTriDau + soDongMoiTrang);
+
+  const moTuChoi = (code) => {
+    setCodeTuChoi(code);
+    setLyDoChon('');
+    setLyDoKhac('');
+    setLoiTuChoi('');
+  };
+
+  const xacNhanTuChoi = () => {
+    if (lyDoChon === '') {
+      setLoiTuChoi('Bạn chưa chọn lý do từ chối');
+      return;
+    }
+    if (lyDoChon === 'Lý do khác' && lyDoKhac.trim() === '') {
+      setLoiTuChoi('Bạn chưa nhập lý do khác');
+      return;
+    }
+
+    const lyDo = lyDoChon === 'Lý do khác' ? lyDoKhac.trim() : lyDoChon;
+    dispatch(tuChoiCodeUpload({ maCode: codeTuChoi.maCode, lyDo: lyDo }));
+    setCodeTuChoi(null);
+  };
 
   const chonTab = (tab) => {
     setTabDangChon(tab);
@@ -139,6 +175,9 @@ function AdminProductsPage() {
                       >
                         <i className="bi bi-check-lg"></i> Duyệt
                       </button>
+                      <button type="button" className="btn btn-outline-danger btn-sm ms-1" onClick={() => moTuChoi(code)}>
+                        <i className="bi bi-x-lg"></i> Từ chối
+                      </button>
                     </td>
                   </tr>
                 ))}
@@ -154,6 +193,52 @@ function AdminProductsPage() {
             </table>
           </div>
           <div className="text-muted small mt-2">Tổng số {danhSachChoDuyet.length} CODE chờ duyệt</div>
+
+          {codeTuChoi && (
+            <div className="khung-tu-choi mt-3">
+              <div className="fw-bold text-danger mb-2">
+                Từ chối code {codeTuChoi.maCode} - {codeTuChoi.tenCode}
+              </div>
+              <div className="small text-muted mb-2">Chọn lý do, người bán sẽ thấy lý do này ở trang Code upload</div>
+              <div className="d-flex flex-wrap gap-2 mb-2">
+                {[...cacLyDo, 'Lý do khác'].map((lyDo) => (
+                  <button
+                    type="button"
+                    key={lyDo}
+                    className={lyDoChon === lyDo ? 'btn btn-danger btn-sm' : 'btn btn-outline-secondary btn-sm'}
+                    onClick={() => {
+                      setLyDoChon(lyDo);
+                      setLoiTuChoi('');
+                    }}
+                  >
+                    {lyDo}
+                  </button>
+                ))}
+              </div>
+
+              {lyDoChon === 'Lý do khác' && (
+                <input
+                  type="text"
+                  className="form-control form-control-sm mb-2"
+                  placeholder="Nhập lý do từ chối"
+                  value={lyDoKhac}
+                  onChange={(e) => {
+                    setLyDoKhac(e.target.value);
+                    setLoiTuChoi('');
+                  }}
+                />
+              )}
+
+              {loiTuChoi && <div className="text-danger small mb-2">{loiTuChoi}</div>}
+
+              <button type="button" className="btn btn-danger btn-sm fw-bold me-1" onClick={xacNhanTuChoi}>
+                XÁC NHẬN TỪ CHỐI
+              </button>
+              <button type="button" className="btn btn-secondary btn-sm" onClick={() => setCodeTuChoi(null)}>
+                Đóng
+              </button>
+            </div>
+          )}
         </div>
       </div>
 

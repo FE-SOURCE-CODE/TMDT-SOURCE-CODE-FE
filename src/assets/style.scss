@@ -369,4 +369,11 @@ body{
     border: 1px solid $border-color;
     border-radius: 4px;
   }
+
+  .khung-tu-choi{
+    background-color: #fff5f5;
+    border: 1px dashed $primary-color;
+    border-radius: 6px;
+    padding: 12px;
+  }
 }

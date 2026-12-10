@@ -33,6 +33,14 @@ const sellerSlice = createSlice({
         code.lyDoTuChoi = '';
       }
     },
+    // lý do từ chối hiện ở cột Thông báo trong bảng Code upload của người bán
+    tuChoiCodeUpload: (state, action: PayloadAction<any>) => {
+      const code = state.danhSachUpload.find((item) => item.maCode === action.payload.maCode);
+      if (code) {
+        code.trangThai = 'Bị từ chối';
+        code.lyDoTuChoi = action.payload.lyDo;
+      }
+    },
     doiTrangThaiUpload: (state, action: PayloadAction<any>) => {
       const code = state.danhSachUpload.find((item) => item.maCode === action.payload.maCode);
       if (code) {
@@ -42,5 +50,5 @@ const sellerSlice = createSlice({
   },
 });
 
-export const { themCodeUpload, doiGiaCode, xoaCodeUpload, duyetCodeUpload, doiTrangThaiUpload } = sellerSlice.actions;
+export const { themCodeUpload, doiGiaCode, xoaCodeUpload, duyetCodeUpload, tuChoiCodeUpload, doiTrangThaiUpload } = sellerSlice.actions;
 export default sellerSlice.reducer;
