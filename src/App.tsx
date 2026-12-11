@@ -15,6 +15,9 @@ import MyUploadsPage from './pages/seller/MyUploadsPage';
 import SalesRevenuePage from './pages/seller/SalesRevenuePage';
 import AdminStatsPage from './pages/admin/AdminStatsPage';
 import AdminProductsPage from './pages/admin/AdminProductsPage';
+import AdminCustomersPage from './pages/admin/AdminCustomersPage';
+import AdminCustomerDetailPage from './pages/admin/AdminCustomerDetailPage';
+import AdminCustomerCodesPage from './pages/admin/AdminCustomerCodesPage';
 
 function App() {
   const [showDepositModal, setShowDepositModal] = useState(false);
@@ -91,6 +94,9 @@ function App() {
               <Route path="/dashboard/doanh-thu" element={<SalesRevenuePage />} />
               <Route path="/dashboard/quan-tri/thong-ke" element={<AdminStatsPage />} />
               <Route path="/dashboard/quan-tri/san-pham" element={<AdminProductsPage />} />
+              <Route path="/dashboard/quan-tri/khach-hang" element={<AdminCustomersPage />} />
+              <Route path="/dashboard/quan-tri/khach-hang/:maThanhVien" element={<AdminCustomerDetailPage />} />
+              <Route path="/dashboard/quan-tri/khach-hang/:maThanhVien/code-dang-ban" element={<AdminCustomerCodesPage />} />
               <Route path="*" element={<Navigate to="/dashboard" replace />} />
             </Routes>
           </div>
