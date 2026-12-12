@@ -49,83 +49,125 @@
   ],
   "codeDaMua": [
     {
-      "id": "CODE201",
-      "maCode": "TC10294",
-      "tenCode": "Source code Website TMĐT Bán Quần Áo Full Stack React + NodeJS",
-      "anh": "/favicon.png",
+      "id": "CODE107183",
+      "maCode": "107183",
+      "tenCode": "Đồ án hệ thống đặt lịch khám cho phòng khám online",
+      "anh": "https://topcode.vn/FilesUpload/Code/do-an-he-thong-dat-lich-kham-cho-phong-kham-online-16128.jpg",
       "ngayMua": "2026-10-25 11:30:00",
-      "phiTai": 250000,
-      "nguoiBan": "NHÂN TRƯƠNG",
+      "phiTai": 150000,
+      "nguoiBan": "Bá Lân",
       "sdtNguoiBan": "0912345678",
       "linkDownload": "https://drive.google.com/file/d/demo-source-code-1",
       "soSao": 5,
       "nhanXet": "Code chạy tốt, giao diện đẹp đúng mô tả."
     },
     {
-      "id": "CODE202",
-      "maCode": "TC36495",
-      "tenCode": "Đồ án Quản Lý Thư Viện C# WinForm + SQL Server",
-      "anh": "/favicon.png",
+      "id": "CODE107182",
+      "maCode": "107182",
+      "tenCode": "Đồ án Website thương mại điện tử thời trang",
+      "anh": "https://topcode.vn/FilesUpload/Code/do-an-website-thuong-mai-dien-tu-thoi-trang-155712.jpg",
       "ngayMua": "2026-10-29 15:45:00",
       "phiTai": 150000,
-      "nguoiBan": "TÙNG DƯƠNG",
+      "nguoiBan": "Bá Lân",
       "sdtNguoiBan": "0987654321",
       "linkDownload": "https://drive.google.com/file/d/demo-source-code-2",
       "soSao": 0,
       "nhanXet": ""
     },
     {
-      "id": "CODE203",
-      "maCode": "TC40012",
-      "tenCode": "Game Flappy Bird Unity 2D có hướng dẫn",
-      "anh": "/favicon.png",
+      "id": "CODE107181",
+      "maCode": "107181",
+      "tenCode": "Web game đi chùa online hot trend",
+      "anh": "https://topcode.vn/FilesUpload/Code/web-game-di-chua-online-hot-trend-181128.jpg",
       "ngayMua": "2026-11-01 08:20:00",
-      "phiTai": 0,
-      "nguoiBan": "NHÂN TRƯƠNG",
+      "phiTai": 300000,
+      "nguoiBan": "Huy",
       "sdtNguoiBan": "0912345678",
       "linkDownload": "https://drive.google.com/file/d/demo-source-code-3",
       "soSao": 5,
-      "nhanXet": "Game dễ hiểu cho người mới học Unity."
+      "nhanXet": "Game giải trí rất vui, chạy mượt."
     },
     {
-      "id": "CODE204",
-      "maCode": "TC51208",
-      "tenCode": "Source code Web Bán Điện Thoại Spring Boot + MySQL",
-      "anh": "/favicon.png",
+      "id": "CODE107179",
+      "maCode": "107179",
+      "tenCode": "Full Source Code Web Booking Du lịch khách sạn bằng Java",
+      "anh": "https://topcode.vn/FilesUpload/Code/full-source-code-web-booking-du-lich-khach-san-bang-java-8318.jpg",
       "ngayMua": "2026-11-04 19:10:00",
       "phiTai": 300000,
-      "nguoiBan": "TÙNG DƯƠNG",
+      "nguoiBan": "Ngọc Huyền",
       "sdtNguoiBan": "0987654321",
       "linkDownload": "https://drive.google.com/file/d/demo-source-code-4",
       "soSao": 0,
       "nhanXet": ""
     },
     {
-      "id": "CODE205",
-      "maCode": "TC62319",
-      "tenCode": "Ứng dụng Quản Lý Chi Tiêu Cá Nhân Android Java",
-      "anh": "/favicon.png",
+      "id": "CODE107178",
+      "maCode": "107178",
+      "tenCode": "Mã Nguồn Shopnickmmo đẹp mắt",
+      "anh": "https://topcode.vn/FilesUpload/Code/ma-nguon-shopnickmmo-dep-mat-74844.jpg",
       "ngayMua": "2026-11-07 14:05:00",
-      "phiTai": 120000,
-      "nguoiBan": "MINH ĐÀO",
+      "phiTai": 2000000,
+      "nguoiBan": "BIG BEN",
       "sdtNguoiBan": "0933445566",
       "linkDownload": "https://drive.google.com/file/d/demo-source-code-5",
       "soSao": 4,
-      "nhanXet": "App chạy ổn trên máy ảo Android Studio."
+      "nhanXet": "Code ổn, đầy đủ chức năng quản trị."
     },
     {
-      "id": "CODE206",
-      "maCode": "TC78410",
-      "tenCode": "Website Đặt Lịch Khám Bệnh PHP Laravel + Bootstrap 5",
-      "anh": "/favicon.png",
+      "id": "CODE107177",
+      "maCode": "107177",
+      "tenCode": "Source code website thương mại điện tử bán thiết bị điện tử - Full báo cáo",
+      "anh": "https://topcode.vn/FilesUpload/Code/source-code-website-thuong-mai-dien-tu-ban-thiet-bi-dien-tu---full-bao-cao-234525.jpg",
       "ngayMua": "2026-11-10 21:15:00",
-      "phiTai": 200000,
-      "nguoiBan": "TÙNG DƯƠNG",
+      "phiTai": 450000,
+      "nguoiBan": "codedao",
       "sdtNguoiBan": "0987654321",
       "linkDownload": "https://drive.google.com/file/d/demo-source-code-6",
       "soSao": 0,
       "nhanXet": ""
     }
   ],
-  "lichSuRutTien": []
+  "lichSuRutTien": [
+    {
+      "id": "RT1001",
+      "ngay": "2026-11-05 16:40:00",
+      "nganHang": "MBBank",
+      "soTaiKhoan": "0912345678",
+      "chuTaiKhoan": "TRUONG TRONG NHAN",
+      "soTien": 200000,
+      "trangThai": "Đã chuyển khoản"
+    }
+  ],
+  "codeYeuThich": [
+    {
+      "id": "CODE107183",
+      "maCode": "107183",
+      "tenCode": "Đồ án hệ thống đặt lịch khám cho phòng khám online",
+      "danhMuc": "Giáo dục - Y Tế",
+      "ngonNgu": "Khác",
+      "anh": "https://topcode.vn/FilesUpload/Code/do-an-he-thong-dat-lich-kham-cho-phong-kham-online-16128.jpg",
+      "phiTai": 150000,
+      "nguoiBan": "Bá Lân"
+    },
+    {
+      "id": "CODE107181",
+      "maCode": "107181",
+      "tenCode": "Web game đi chùa online hot trend",
+      "danhMuc": "Khác...",
+      "ngonNgu": "Html & Template",
+      "anh": "https://topcode.vn/FilesUpload/Code/web-game-di-chua-online-hot-trend-181128.jpg",
+      "phiTai": 300000,
+      "nguoiBan": "Huy"
+    },
+    {
+      "id": "CODE107177",
+      "maCode": "107177",
+      "tenCode": "Source code website thương mại điện tử bán thiết bị điện tử - Full báo cáo",
+      "danhMuc": "Bán hàng - TMĐT",
+      "ngonNgu": "Java/JSP",
+      "anh": "https://topcode.vn/FilesUpload/Code/source-code-website-thuong-mai-dien-tu-ban-thiet-bi-dien-tu---full-bao-cao-234525.jpg",
+      "phiTai": 450000,
+      "nguoiBan": "codedao"
+    }
+  ]
 }

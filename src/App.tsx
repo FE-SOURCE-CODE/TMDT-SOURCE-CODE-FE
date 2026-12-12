@@ -1,14 +1,26 @@
 import { useState } from 'react';
 import { Routes, Route, Link, Navigate } from 'react-router-dom';
+import { useSelector } from 'react-redux';
 import DashboardSidebar from './components/DashboardSidebar';
 import DashboardPage from './pages/dashboard/DashboardPage';
 import DepositHistoryPage from './pages/deposit/DepositHistoryPage';
 import PurchasedCodesPage from './pages/purchased/PurchasedCodesPage';
+import WithdrawPage from './pages/withdraw/WithdrawPage';
+import ProfilePage from './pages/profile/ProfilePage';
+import FavoriteCodesPage from './pages/favorite/FavoriteCodesPage';
 import DepositQrModal from './components/DepositQrModal';
 import ProductDetailPage from './pages/product/ProductDetailPage';
+import UploadCodePage from './pages/seller/UploadCodePage';
+import MyUploadsPage from './pages/seller/MyUploadsPage';
+import SalesRevenuePage from './pages/seller/SalesRevenuePage';
+import AdminStatsPage from './pages/admin/AdminStatsPage';
+import AdminProductsPage from './pages/admin/AdminProductsPage';
 
 function App() {
   const [showDepositModal, setShowDepositModal] = useState(false);
+  const wallet = useSelector((state: any) => state?.wallet);
+  const badges = wallet?.badges || { thongBao: 0, binhLuan: 0 };
+  const hoTen = wallet?.thanhVien?.hoTen || 'Nhân Trương';
 
   return (
     <div className="app-container bg-light min-vh-100">
@@ -29,24 +41,24 @@ function App() {
             >
               <i className="bi bi-wallet2 me-1"></i> NẠP TIỀN
             </button>
-            <button className="btn btn-danger btn-sm fw-bold px-3">
+            <Link to="/dashboard/dang-ban" className="btn btn-danger btn-sm fw-bold px-3">
               <i className="bi bi-cloud-arrow-up-fill me-1"></i> UPLOAD
-            </button>
+            </Link>
           </div>
 
           <div className="d-flex align-items-center ms-auto gap-3">
             <Link to="/dashboard" className="text-decoration-none text-muted small d-none d-md-flex align-items-center">
               <i className="bi bi-bell-fill text-secondary me-1"></i> Thông báo
-              <span className="badge bg-danger rounded-pill ms-1">0</span>
+              <span className="badge bg-danger rounded-pill ms-1">{badges.thongBao}</span>
             </Link>
 
             <Link to="/dashboard" className="text-decoration-none text-muted small d-none d-md-flex align-items-center">
               <i className="bi bi-chat-dots-fill text-secondary me-1"></i> Bình luận
-              <span className="badge bg-success rounded-pill ms-1">0</span>
+              <span className="badge bg-success rounded-pill ms-1">{badges.binhLuan}</span>
             </Link>
 
             <div className="d-flex align-items-center gap-2 border-start ps-3">
-              <span className="fw-bold text-dark small">Nhân Trương</span>
+              <span className="fw-bold text-dark small d-none d-sm-inline">{hoTen}</span>
               <div className="avatar-small">
                 <i className="bi bi-person text-secondary"></i>
               </div>
@@ -69,8 +81,16 @@ function App() {
               <Route path="/dashboard" element={<DashboardPage />} />
               <Route path="/dashboard/lich-su-nap" element={<DepositHistoryPage />} />
               <Route path="/dashboard/code-da-mua" element={<PurchasedCodesPage />} />
+              <Route path="/dashboard/rut-tien" element={<WithdrawPage />} />
+              <Route path="/dashboard/thong-tin" element={<ProfilePage />} />
+              <Route path="/dashboard/yeu-thich" element={<FavoriteCodesPage />} />
               <Route path="/code/:maCode" element={<ProductDetailPage />} />
               <Route path="/detail/:maCode" element={<ProductDetailPage />} />
+              <Route path="/dashboard/dang-ban" element={<UploadCodePage />} />
+              <Route path="/dashboard/code-upload" element={<MyUploadsPage />} />
+              <Route path="/dashboard/doanh-thu" element={<SalesRevenuePage />} />
+              <Route path="/dashboard/quan-tri/thong-ke" element={<AdminStatsPage />} />
+              <Route path="/dashboard/quan-tri/san-pham" element={<AdminProductsPage />} />
               <Route path="*" element={<Navigate to="/dashboard" replace />} />
             </Routes>
           </div>
