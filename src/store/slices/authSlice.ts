@@ -1,5 +1,6 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
+// khong co backend nen tai khoan chi luu tam o localStorage de demo, mat khau khong ma hoa
 const docLS = (k: string, md: any) => {
     try {
         const s = localStorage.getItem(k);
@@ -17,9 +18,30 @@ const ghiLS = (k: string, v: any) => {
     }
 };
 
+export const timTK = (ds: any[], k: string) => {
+    const x = k.trim().toLowerCase();
+    return ds.find((t) => t.tenDangNhap.toLowerCase() === x || t.email.toLowerCase() === x);
+};
+
+export const trungTenDN = (ds: any[], tk: string) => {
+    return ds.some((t) => t.tenDangNhap.toLowerCase() === tk.trim().toLowerCase());
+};
+
+export const trungEmail = (ds: any[], email: string) => {
+    return ds.some((t) => t.email.toLowerCase() === email.trim().toLowerCase());
+};
+
+export const loiDangNhap = (ds: any[], tk: string, mk: string) => {
+    const t = timTK(ds, tk);
+    if (!t) return 'Tài khoản không tồn tại';
+    if (t.matKhau !== mk) return 'Sai mật khẩu, vui lòng thử lại';
+    return '';
+};
+
 const initialState = {
+    // tai khoan mau, trung ten voi thanh vien trong walletSlice de header 2 ben cung ten
     dsTaiKhoan: docLS('dsTaiKhoan', [
-        { hoTen: 'Nhân Trương', tenDangNhap: 'nhantruong', email: 'nhannhd1004@gmail.com', matKhau: '123456' },
+        { hoTen: 'NHÂN TRƯƠNG', tenDangNhap: 'nhantruong', email: 'nhannhd1004@gmail.com', matKhau: '123456' },
     ]),
     nguoiDung: docLS('nguoiDung', null),
 };
@@ -29,16 +51,17 @@ const authSlice = createSlice({
     initialState,
     reducers: {
         dangKy: (state, action: PayloadAction<any>) => {
-            state.dsTaiKhoan.push(action.payload);
+            const tk = action.payload;
+            if (trungTenDN(state.dsTaiKhoan, tk.tenDangNhap) || trungEmail(state.dsTaiKhoan, tk.email)) return;
+            state.dsTaiKhoan.push(tk);
             ghiLS('dsTaiKhoan', state.dsTaiKhoan);
         },
-        dangNhap: (state, action: PayloadAction<string>) => {
-            const k = action.payload.toLowerCase();
-            const tk = state.dsTaiKhoan.find((t) => t.tenDangNhap.toLowerCase() === k || t.email.toLowerCase() === k);
-            if (tk) {
-                state.nguoiDung = { hoTen: tk.hoTen, tenDangNhap: tk.tenDangNhap, email: tk.email, loai: 'tai-khoan' };
-                ghiLS('nguoiDung', state.nguoiDung);
-            }
+        dangNhap: (state, action: PayloadAction<any>) => {
+            const { tk, mk } = action.payload;
+            if (loiDangNhap(state.dsTaiKhoan, tk, mk)) return;
+            const t = timTK(state.dsTaiKhoan, tk);
+            state.nguoiDung = { hoTen: t.hoTen, tenDangNhap: t.tenDangNhap, email: t.email, loai: 'tai-khoan' };
+            ghiLS('nguoiDung', state.nguoiDung);
         },
         // dang nhap google / facebook: bam la vao luon
         dangNhapMXH: (state, action: PayloadAction<string>) => {
@@ -47,7 +70,7 @@ const authSlice = createSlice({
             ghiLS('nguoiDung', state.nguoiDung);
         },
         datLaiMatKhau: (state, action: PayloadAction<any>) => {
-            const tk = state.dsTaiKhoan.find((t) => t.email.toLowerCase() === action.payload.email.toLowerCase());
+            const tk = timTK(state.dsTaiKhoan, action.payload.email);
             if (tk) {
                 tk.matKhau = action.payload.matKhau;
                 ghiLS('dsTaiKhoan', state.dsTaiKhoan);
