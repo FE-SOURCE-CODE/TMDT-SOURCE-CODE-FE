@@ -1,3 +1,4 @@
+// tach dau tieng viet: normalize NFD tach chu va dau ra rieng, regex xoa cac ky tu dau, rieng d co gach phai doi tay
 export function boDau(s: string) {
     return (s || '')
         .normalize('NFD')
