@@ -31,11 +31,8 @@ function SearchContent() {
     const kw = tuKhoa.trim();
     if (kw) {
         if (che === 'ma') {
-            // tim chinh xac theo ma, chi nhap so thi tu them TC phia truoc
-            let ma = kw.toUpperCase().replace(/[^A-Z0-9]/g, '');
-            if (/^[0-9]+$/.test(ma)) {
-                ma = 'TC' + ma;
-            }
+            // tim chinh xac theo ma, bo chu TC o dau neu co
+            const ma = kw.toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^TC(?=[0-9])/, '');
             kq = dsCode.filter((c) => c.maCode === ma);
         } else {
             // tim theo tu khoa: bo dau, bo hoa thuong roi so sanh
@@ -68,7 +65,7 @@ function SearchContent() {
                         <input
                             type="text"
                             className="form-control"
-                            placeholder={che === 'ma' ? 'Nhập mã code, ví dụ 36495 hoặc TC36495' : 'Nhập tên đồ án, ngôn ngữ...'}
+                            placeholder={che === 'ma' ? 'Nhập mã code, ví dụ 107183' : 'Nhập tên đồ án, ngôn ngữ...'}
                             value={o}
                             onChange={(e) => setO(e.target.value)}
                         />

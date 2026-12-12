@@ -8,6 +8,12 @@ export function boDau(s: string) {
         .toLowerCase();
 }
 
+// anh tu topcode khong tai duoc thi thay bang logo
+export function anhLoi(e: any) {
+    e.target.onerror = null;
+    e.target.src = '/favicon.png';
+}
+
 export function fmtGia(n: number) {
     return n > 0 ? Number(n).toLocaleString() + 'đ' : 'Miễn phí';
 }

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useSelector } from 'react-redux';
-import { boDau, fmtGia, sao } from '../../utils/text';
+import { boDau, fmtGia, sao, anhLoi } from '../../utils/text';
 
 function TopCodesPage() {
     const product = useSelector((state: any) => state?.product);
@@ -127,7 +127,7 @@ function TopCodesPage() {
                                     <span className={c.hang <= 3 ? 'badge bg-danger' : 'badge bg-secondary'}>{c.hang}</span>
                                 </td>
                                 <td>
-                                    <img src={c.anh} alt={c.maCode} className="anh-bang" />
+                                    <img src={c.anh} alt={c.maCode} className="anh-bang" onError={anhLoi} />
                                 </td>
                                 <td className="fw-bold text-success">{c.maCode}</td>
                                 <td>

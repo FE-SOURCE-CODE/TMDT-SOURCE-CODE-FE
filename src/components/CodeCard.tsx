@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { fmtGia, sao } from '../utils/text';
+import { fmtGia, sao, anhLoi } from '../utils/text';
 
 function CodeCard({ c, kieu }: any) {
     const ctLink = '/code/' + c.maCode;
@@ -11,7 +11,7 @@ function CodeCard({ c, kieu }: any) {
             <div className="card code-card shadow-sm border-0 mb-3">
                 <div className="row g-0">
                     <div className="col-4 col-md-3">
-                        <img src={c.anh} alt={c.tenCode} className="thumb h-100" />
+                        <img src={c.anh} alt={c.tenCode} className="thumb h-100" onError={anhLoi} />
                     </div>
                     <div className="col-8 col-md-9">
                         <div className="card-body p-3">
@@ -50,7 +50,7 @@ function CodeCard({ c, kieu }: any) {
 
     return (
         <div className="card code-card h-100 shadow-sm border-0">
-            <img src={c.anh} alt={c.tenCode} className="thumb" />
+            <img src={c.anh} alt={c.tenCode} className="thumb" onError={anhLoi} />
             <div className="card-body p-2">
                 <div className="small text-success fw-bold">{c.maCode}</div>
                 <Link to={ctLink} className="ten-code text-dark text-decoration-none fw-bold small">

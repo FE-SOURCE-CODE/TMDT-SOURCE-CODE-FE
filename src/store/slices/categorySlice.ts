@@ -6,17 +6,17 @@ const initialState = {
         'Joomla', 'Java/JSP', 'PHP & MySQL', 'Unity', 'Javascript', 'Python', 'Html & Template', 'Khác',
     ],
     dsTheLoai: {
-        'Website': ['Bán hàng', 'Tin tức', 'Giáo dục', 'Bất động sản', 'Du lịch', 'Đặt phòng', 'Portfolio', 'Landing page', 'Blog', 'Quản trị'],
-        'Phần mềm': ['Quản lý thư viện', 'Quản lý bán hàng', 'Quản lý nhân sự', 'Quản lý trường học', 'Quản lý kho', 'Quản lý khách sạn', 'Quản lý phòng khám', 'Quản lý quán ăn'],
+        'Website': ['Bán hàng', 'Giải trí', 'Giáo dục', 'Du lịch', 'Giới thiệu - Dịch vụ', 'Tin tức', 'Bất động sản', 'Đặt phòng', 'Quản trị', 'Khác'],
+        'Phần mềm': ['Quản lý bán hàng', 'Quản lý khách sạn', 'Quản lý thư viện', 'Quản lý nhân sự', 'Quản lý trường học', 'Quản lý kho', 'Quản lý phòng khám', 'Khác'],
         'App': ['Học tập', 'Bán hàng', 'Tin tức', 'Ghi chú', 'Thể thao', 'Chat'],
         'Game': ['Hành động', 'Giải đố', 'Đua xe', 'Arcade', 'Cờ bài', 'Platformer'],
     },
     dsKhoangGia: [
         { ten: 'Tất cả', min: 0, max: 999999999 },
-        { ten: 'Miễn phí', min: 0, max: 0 },
-        { ten: 'Dưới 100.000đ', min: 1, max: 99999 },
-        { ten: '100.000đ - 200.000đ', min: 100000, max: 200000 },
-        { ten: 'Trên 200.000đ', min: 200001, max: 999999999 },
+        { ten: 'Dưới 100.000đ', min: 0, max: 99999 },
+        { ten: '100.000đ - 300.000đ', min: 100000, max: 300000 },
+        { ten: '300.000đ - 1.000.000đ', min: 300001, max: 1000000 },
+        { ten: 'Trên 1.000.000đ', min: 1000001, max: 999999999 },
     ],
     loc: {
         ngonNgu: '',
