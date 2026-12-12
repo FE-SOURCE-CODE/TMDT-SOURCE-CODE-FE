@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Routes, Route, Link, Navigate } from 'react-router-dom';
+import { Routes, Route, Link, Navigate, useLocation } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import DashboardSidebar from './components/DashboardSidebar';
 import DashboardPage from './pages/dashboard/DashboardPage';
@@ -17,12 +17,15 @@ import SalesRevenuePage from './pages/seller/SalesRevenuePage';
 import AdminStatsPage from './pages/admin/AdminStatsPage';
 import AdminProductsPage from './pages/admin/AdminProductsPage';
 import AdminCommentsPage from './pages/admin/AdminCommentsPage';
+import MemberProfilePage from './pages/member/MemberProfilePage';
 
 function App() {
+  const location = useLocation();
   const [showDepositModal, setShowDepositModal] = useState(false);
   const wallet = useSelector((state: any) => state?.wallet);
   const badges = wallet?.badges || { thongBao: 0, binhLuan: 0 };
   const hoTen = wallet?.thanhVien?.hoTen || 'Nhân Trương';
+  const laTrangCongKhai = location.pathname.startsWith('/thanh-vien');
 
   return (
     <div className="app-container bg-light min-vh-100">
@@ -70,14 +73,16 @@ function App() {
         </div>
       </nav>
 
-      {/* chia 2 cot: sidebar trai va noi dung phai */}
+      {/* chia 2 cot: sidebar trai va noi dung phai (trang cong khai an sidebar) */}
       <div className="container-fluid px-3 px-md-4 py-3">
         <div className="row g-3">
-          <div className="col-lg-3 col-xl-2">
-            <DashboardSidebar />
-          </div>
+          {!laTrangCongKhai && (
+            <div className="col-lg-3 col-xl-2">
+              <DashboardSidebar />
+            </div>
+          )}
 
-          <div className="col-lg-9 col-xl-10">
+          <div className={laTrangCongKhai ? 'col-12' : 'col-lg-9 col-xl-10'}>
             <Routes>
               <Route path="/" element={<Navigate to="/dashboard" replace />} />
               <Route path="/dashboard" element={<DashboardPage />} />
@@ -95,6 +100,7 @@ function App() {
               <Route path="/dashboard/quan-tri/thong-ke" element={<AdminStatsPage />} />
               <Route path="/dashboard/quan-tri/san-pham" element={<AdminProductsPage />} />
               <Route path="/dashboard/quan-tri/binh-luan" element={<AdminCommentsPage />} />
+              <Route path="/thanh-vien/:maThanhVien" element={<MemberProfilePage />} />
               <Route path="*" element={<Navigate to="/dashboard" replace />} />
             </Routes>
           </div>
