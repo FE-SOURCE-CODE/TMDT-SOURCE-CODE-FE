@@ -30,8 +30,46 @@ const initialState = {
     kieuXem: 'luoi',
 };
 
-
-
+const categorySlice = createSlice({
+    name: 'category',
+    initialState,
+    reducers: {
+        setNgonNgu: (state, action: PayloadAction<string>) => {
+            state.loc.ngonNgu = action.payload;
+            state.loc.trang = 1;
+        },
+        setDanhMuc: (state, action: PayloadAction<string>) => {
+            state.loc.danhMuc = action.payload;
+            state.loc.theLoai = '';
+            state.loc.trang = 1;
+        },
+        setTheLoai: (state, action: PayloadAction<string>) => {
+            state.loc.theLoai = action.payload;
+            state.loc.trang = 1;
+        },
+        setGia: (state, action: PayloadAction<number>) => {
+            state.loc.gia = action.payload;
+            state.loc.trang = 1;
+        },
+        setSao: (state, action: PayloadAction<number>) => {
+            state.loc.sao = action.payload;
+            state.loc.trang = 1;
+        },
+        setSapXep: (state, action: PayloadAction<string>) => {
+            state.loc.sapXep = action.payload;
+            state.loc.trang = 1;
+        },
+        setTrang: (state, action: PayloadAction<number>) => {
+            state.loc.trang = action.payload;
+        },
+        setKieuXem: (state, action: PayloadAction<string>) => {
+            state.kieuXem = action.payload;
+        },
+        xoaLoc: (state) => {
+            state.loc = initialState.loc;
+        },
+    },
+});
 
 export const { setNgonNgu, setDanhMuc, setTheLoai, setGia, setSao, setSapXep, setTrang, setKieuXem, xoaLoc } = categorySlice.actions;
 export default categorySlice.reducer;
