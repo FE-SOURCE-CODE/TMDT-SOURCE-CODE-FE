@@ -14,6 +14,7 @@ function AdminProductsPage() {
   const [tabDangChon, setTabDangChon] = useState('Tất cả');
   const [tuKhoa, setTuKhoa] = useState('');
   const [trangHienTai, setTrangHienTai] = useState(1);
+  const [codeCanHuy, setCodeCanHuy] = useState<any>(null);
   const soDongMoiTrang = 10;
 
   // code thành viên chỉ lưu mã người bán, tìm tên trong danh sách thành viên
@@ -69,10 +70,8 @@ function AdminProductsPage() {
 
   const doiTrangThai = (code, trangThaiMoi) => {
     if (trangThaiMoi === 'Bị hủy') {
-      const dongY = window.confirm('Hủy code ' + code.maCode + '? Code sẽ không còn được đăng bán');
-      if (!dongY) {
-        return;
-      }
+      setCodeCanHuy(code);
+      return;
     }
     // code cào từ topcode nằm ở detailSlice, code thành viên nằm ở sellerSlice
     if (code.laCodeThanhVien) {
@@ -80,6 +79,16 @@ function AdminProductsPage() {
     } else {
       dispatch(doiTrangThaiCode({ maCode: code.maCode, trangThai: trangThaiMoi }));
     }
+  };
+
+  const xacNhanHuyCode = () => {
+    if (!codeCanHuy) return;
+    if (codeCanHuy.laCodeThanhVien) {
+      dispatch(doiTrangThaiUpload({ maCode: codeCanHuy.maCode, trangThai: 'Bị hủy' }));
+    } else {
+      dispatch(doiTrangThaiCode({ maCode: codeCanHuy.maCode, trangThai: 'Bị hủy' }));
+    }
+    setCodeCanHuy(null);
   };
 
   return (
@@ -299,6 +308,26 @@ function AdminProductsPage() {
                 Sau
               </button>
             </div>
+          </div>
+        </div>
+      </div>
+
+      {/* popup xac nhan huy code */}
+      <div
+        className="modal nen-modal"
+        style={{ display: codeCanHuy ? 'flex' : 'none', alignItems: 'center', justifyContent: 'center' }}
+      >
+        <div className="bg-white rounded p-3 shadow" style={{ maxWidth: '380px', width: '90%' }}>
+          <div className="mb-3 small">
+            Bạn có muốn hủy code <strong>{codeCanHuy?.maCode}</strong> không?
+          </div>
+          <div className="d-flex justify-content-end gap-2">
+            <button type="button" className="btn btn-secondary btn-sm" onClick={() => setCodeCanHuy(null)}>
+              Đóng
+            </button>
+            <button type="button" className="btn btn-danger btn-sm" onClick={xacNhanHuyCode}>
+              Hủy code
+            </button>
           </div>
         </div>
       </div>

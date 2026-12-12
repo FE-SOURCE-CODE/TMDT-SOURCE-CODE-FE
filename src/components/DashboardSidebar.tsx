@@ -77,8 +77,8 @@ function DashboardSidebar() {
             </Link>
 
             <Link
-              to="/dashboard"
-              className="list-group-item list-group-item-action d-flex align-items-center justify-content-between border-0 px-2 py-2"
+              to="/dashboard/binh-luan"
+              className={'list-group-item list-group-item-action d-flex align-items-center justify-content-between border-0 px-2 py-2' + isActive('/dashboard/binh-luan')}
               onClick={() => setMoMenu(false)}
             >
               <div className="d-flex align-items-center">
@@ -201,6 +201,18 @@ function DashboardSidebar() {
             <div>
               <div className="fw-semibold">Quản lý khách hàng</div>
               <div className="sub-text">Thành viên của web</div>
+            </div>
+          </Link>
+
+          <Link
+            to="/dashboard/quan-tri/binh-luan"
+            className={'list-group-item list-group-item-action d-flex align-items-center border-0 px-2 py-2' + isActive('/dashboard/quan-tri/binh-luan')}
+            onClick={() => setMoMenu(false)}
+          >
+            <i className="bi bi-chat-square-text-fill text-warning me-2 fs-5"></i>
+            <div>
+              <div className="fw-semibold">Quản lý bình luận - đánh giá</div>
+              <div className="sub-text">Bình luận &amp; đánh giá trên web</div>
             </div>
           </Link>
         </div>

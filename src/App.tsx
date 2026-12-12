@@ -8,6 +8,7 @@ import PurchasedCodesPage from './pages/purchased/PurchasedCodesPage';
 import WithdrawPage from './pages/withdraw/WithdrawPage';
 import ProfilePage from './pages/profile/ProfilePage';
 import FavoriteCodesPage from './pages/favorite/FavoriteCodesPage';
+import CommentsPage from './pages/comments/CommentsPage';
 import DepositQrModal from './components/DepositQrModal';
 import ProductDetailPage from './pages/product/ProductDetailPage';
 import UploadCodePage from './pages/seller/UploadCodePage';
@@ -15,6 +16,7 @@ import MyUploadsPage from './pages/seller/MyUploadsPage';
 import SalesRevenuePage from './pages/seller/SalesRevenuePage';
 import AdminStatsPage from './pages/admin/AdminStatsPage';
 import AdminProductsPage from './pages/admin/AdminProductsPage';
+import AdminCommentsPage from './pages/admin/AdminCommentsPage';
 
 function App() {
   const [showDepositModal, setShowDepositModal] = useState(false);
@@ -52,7 +54,7 @@ function App() {
               <span className="badge bg-danger rounded-pill ms-1">{badges.thongBao}</span>
             </Link>
 
-            <Link to="/dashboard" className="text-decoration-none text-muted small d-none d-md-flex align-items-center">
+            <Link to="/dashboard/binh-luan" className="text-decoration-none text-muted small d-none d-md-flex align-items-center">
               <i className="bi bi-chat-dots-fill text-secondary me-1"></i> Bình luận
               <span className="badge bg-success rounded-pill ms-1">{badges.binhLuan}</span>
             </Link>
@@ -84,6 +86,7 @@ function App() {
               <Route path="/dashboard/rut-tien" element={<WithdrawPage />} />
               <Route path="/dashboard/thong-tin" element={<ProfilePage />} />
               <Route path="/dashboard/yeu-thich" element={<FavoriteCodesPage />} />
+              <Route path="/dashboard/binh-luan" element={<CommentsPage />} />
               <Route path="/code/:maCode" element={<ProductDetailPage />} />
               <Route path="/detail/:maCode" element={<ProductDetailPage />} />
               <Route path="/dashboard/dang-ban" element={<UploadCodePage />} />
@@ -91,6 +94,7 @@ function App() {
               <Route path="/dashboard/doanh-thu" element={<SalesRevenuePage />} />
               <Route path="/dashboard/quan-tri/thong-ke" element={<AdminStatsPage />} />
               <Route path="/dashboard/quan-tri/san-pham" element={<AdminProductsPage />} />
+              <Route path="/dashboard/quan-tri/binh-luan" element={<AdminCommentsPage />} />
               <Route path="*" element={<Navigate to="/dashboard" replace />} />
             </Routes>
           </div>

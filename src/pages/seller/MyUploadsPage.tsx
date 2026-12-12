@@ -21,6 +21,7 @@ function MyUploadsPage() {
   const [codeDoiGia, setCodeDoiGia] = useState(null);
   const [giaMoi, setGiaMoi] = useState('');
   const [loiGia, setLoiGia] = useState('');
+  const [codeCanXoa, setCodeCanXoa] = useState<any>(null);
 
   const cacTab = ['Tất cả', 'Đang đăng bán', 'Đang chờ duyệt', 'Bị từ chối', 'Bị hủy'];
 
@@ -97,12 +98,14 @@ function MyUploadsPage() {
   };
 
   const xoaCode = (code) => {
-    // xóa rồi không lấy lại được nên phải hỏi lại trước
-    const dongY = window.confirm('Bạn chắc chắn muốn xóa code ' + code.maCode + ' - ' + code.tenCode + '?');
-    if (!dongY) {
-      return;
-    }
-    dispatch(xoaCodeUpload(code.maCode));
+    // mo popup xac nhan xoa
+    setCodeCanXoa(code);
+  };
+
+  const xacNhanXoaCode = () => {
+    if (!codeCanXoa) return;
+    dispatch(xoaCodeUpload(codeCanXoa.maCode));
+    setCodeCanXoa(null);
   };
 
   const mauTrangThai = (trangThai) => {
@@ -299,6 +302,26 @@ function MyUploadsPage() {
           </div>
         </div>
       )}
+
+      {/* popup xac nhan xoa code */}
+      <div
+        className="modal nen-modal"
+        style={{ display: codeCanXoa ? 'flex' : 'none', alignItems: 'center', justifyContent: 'center' }}
+      >
+        <div className="bg-white rounded p-3 shadow" style={{ maxWidth: '380px', width: '90%' }}>
+          <div className="mb-3 small">
+            Bạn có muốn xóa code <strong>{codeCanXoa?.maCode}</strong> không?
+          </div>
+          <div className="d-flex justify-content-end gap-2">
+            <button type="button" className="btn btn-secondary btn-sm" onClick={() => setCodeCanXoa(null)}>
+              Hủy
+            </button>
+            <button type="button" className="btn btn-danger btn-sm" onClick={xacNhanXoaCode}>
+              Xóa
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
