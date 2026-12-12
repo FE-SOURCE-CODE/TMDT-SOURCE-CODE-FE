@@ -5,7 +5,7 @@ import CodeCard from '../../components/CodeCard';
 import { setTuKhoa, setCheDoTim } from '../../store/slices/productSlice';
 import { boDau } from '../../utils/text';
 
-function SearchPage() {
+function SearchContent() {
     const dispatch = useDispatch();
     const [sp, setSp] = useSearchParams();
     const product = useSelector((state: any) => state?.product);
@@ -14,12 +14,12 @@ function SearchPage() {
     const che = product?.cheDoTim || 'tu-khoa';
     const [o, setO] = useState(sp.get('q') || '');
 
+    // doc tu khoa va che do tim tu tren url
     useEffect(() => {
         const q = sp.get('q') || '';
         const c = sp.get('che') || 'tu-khoa';
         dispatch(setTuKhoa(q));
         dispatch(setCheDoTim(c));
-        setO(q);
     }, [sp, dispatch]);
 
     const timKiem = (e: any) => {
@@ -31,12 +31,14 @@ function SearchPage() {
     const kw = tuKhoa.trim();
     if (kw) {
         if (che === 'ma') {
+            // tim chinh xac theo ma, chi nhap so thi tu them TC phia truoc
             let ma = kw.toUpperCase().replace(/[^A-Z0-9]/g, '');
             if (/^[0-9]+$/.test(ma)) {
                 ma = 'TC' + ma;
             }
             kq = dsCode.filter((c) => c.maCode === ma);
         } else {
+            // tim theo tu khoa: bo dau, bo hoa thuong roi so sanh
             const k = boDau(kw);
             kq = dsCode.filter((c) => {
                 const s = boDau(c.tenCode + ' ' + c.ngonNgu + ' ' + c.danhMuc + ' ' + c.theLoai);
@@ -114,6 +116,12 @@ function SearchPage() {
             </div>
         </div>
     );
+}
+
+// doi url thi tao lai o nhap, khong can setState trong useEffect
+function SearchPage() {
+    const [sp] = useSearchParams();
+    return <SearchContent key={sp.toString()} />;
 }
 
 export default SearchPage;

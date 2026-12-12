@@ -4,7 +4,7 @@ import { useSelector } from 'react-redux';
 import CodeCard from '../../components/CodeCard';
 
 const banners = [
-    { tt: 'CODEMARKET - SÀN MÃ NGUỒN SỐ 1', nd: 'Hàng trăm source code, đồ án chất lượng cho sinh viên và lập trình viên', bg: 'bn1' },
+    { tt: 'CODE - SÀN MÃ NGUỒN SỐ 1', nd: 'Hàng trăm source code, đồ án chất lượng cho sinh viên và lập trình viên', bg: 'bn1' },
     { tt: 'ĐĂNG CODE - NHẬN 70% DOANH THU', nd: 'Mỗi lượt tải bạn nhận 70%, tiền về ví sau 3 - 4 ngày', bg: 'bn2' },
     { tt: 'NẠP TIỀN NHANH QUA VIETQR', nd: 'Chuyển khoản là cộng tiền, tải code ngay không cần chờ', bg: 'bn3' },
 ];
@@ -33,19 +33,25 @@ function HomePage() {
         return () => clearInterval(t);
     }, []);
 
+    // tin hoat dong tu chay, danh sach rong thi khong chay
     useEffect(() => {
+        if (dsHD.length === 0) return;
         const t = setInterval(() => {
             setHd((v) => (v + 1) % dsHD.length);
         }, 2500);
         return () => clearInterval(t);
     }, [dsHD.length]);
 
+    // moi nhat theo ngay dang, noi bat theo luot xem
     const moi = [...dsCode].sort((a, b) => (a.ngayDang < b.ngayDang ? 1 : -1)).slice(0, 4);
     const noiBat = [...dsCode].sort((a, b) => b.luotXem - a.luotXem).slice(0, 4);
 
+    // lay 5 tin lien tiep, quay vong khi het danh sach
     const hdHienThi = [];
-    for (let i = 0; i < 5; i++) {
-        hdHienThi.push(dsHD[(hd + i) % dsHD.length]);
+    if (dsHD.length > 0) {
+        for (let i = 0; i < 5; i++) {
+            hdHienThi.push(dsHD[(hd + i) % dsHD.length]);
+        }
     }
 
     const iconHD = (loai: string) => {
@@ -98,6 +104,7 @@ function HomePage() {
                             <i className="bi bi-activity me-1"></i> HOẠT ĐỘNG GẦN ĐÂY
                         </div>
                         <ul className="list-group list-group-flush small">
+                            {hdHienThi.length === 0 && <li className="list-group-item text-muted">Chưa có hoạt động nào</li>}
                             {hdHienThi.map((h, i) => (
                                 <li key={h.id + '-' + i} className="list-group-item hd-item">
                                     <i className={iconHD(h.loai) + ' me-2'}></i>
@@ -108,6 +115,7 @@ function HomePage() {
                     </div>
                 </div>
             </div>
+
             <div className="row g-3 mt-1">
                 {camKet.map((c) => (
                     <div key={c.tt} className="col-6 col-lg-3">
@@ -133,6 +141,7 @@ function HomePage() {
                     </div>
                 ))}
             </div>
+
             <div className="d-flex justify-content-between align-items-center mt-4 mb-2 pb-2 border-bottom">
                 <h6 className="fw-bold text-danger mb-0">SOURCE CODE NỔI BẬT</h6>
                 <Link to="/top-code" className="small text-decoration-none">Xem bảng xếp hạng &gt;&gt;</Link>
@@ -147,4 +156,5 @@ function HomePage() {
         </div>
     );
 }
+
 export default HomePage;
