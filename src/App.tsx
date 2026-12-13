@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Routes, Route, Link, Navigate } from 'react-router-dom';
+import { Routes, Route, Link, Navigate, useLocation } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import DashboardSidebar from './components/DashboardSidebar';
 import DashboardPage from './pages/dashboard/DashboardPage';
@@ -22,6 +22,13 @@ function App() {
   const wallet = useSelector((state: any) => state?.wallet);
   const badges = wallet?.badges || { thongBao: 0, binhLuan: 0 };
   const hoTen = wallet?.thanhVien?.hoTen || 'Nhân Trương';
+  const location = useLocation();
+
+  const laTrangChiTiet = location.pathname.startsWith('/code/') || location.pathname.startsWith('/detail/');
+
+  // chi tai khoan admin moi vao duoc cac trang quan tri
+  const nguoiDung = useSelector((state: any) => state?.auth?.nguoiDung);
+  const laAdmin = nguoiDung?.vaiTro === 'admin';
 
   return (
       <div className="app-container bg-light min-vh-100">
