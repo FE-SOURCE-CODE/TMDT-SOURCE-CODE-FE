@@ -15,6 +15,8 @@ import MyUploadsPage from './pages/seller/MyUploadsPage';
 import SalesRevenuePage from './pages/seller/SalesRevenuePage';
 import AdminStatsPage from './pages/admin/AdminStatsPage';
 import AdminProductsPage from './pages/admin/AdminProductsPage';
+import { shopRoutes } from './routes/shopRoutes';
+{shopRoutes}
 
 function App() {
   const [showDepositModal, setShowDepositModal] = useState(false);

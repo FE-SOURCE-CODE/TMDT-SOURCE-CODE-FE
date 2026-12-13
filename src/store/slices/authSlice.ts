@@ -38,12 +38,35 @@ export const loiDangNhap = (ds: any[], tk: string, mk: string) => {
     return '';
 };
 
+// tai khoan mau, nhantruong trung ten voi thanh vien trong walletSlice de header 2 ben cung ten
+const taiKhoanMau = { hoTen: 'NHÂN TRƯƠNG', tenDangNhap: 'nhantruong', email: 'nhannhd1004@gmail.com', matKhau: '123456', vaiTro: 'thanhVien' };
+const taiKhoanAdmin = { hoTen: 'QUẢN TRỊ VIÊN', tenDangNhap: 'admin', email: 'admin@code.vn', matKhau: 'admin123', vaiTro: 'admin' };
+
+// danh sach cu trong localStorage chua co vaiTro va tai khoan admin thi bo sung vao
+const layDsTaiKhoan = () => {
+    const ds = docLS('dsTaiKhoan', [taiKhoanMau, taiKhoanAdmin]);
+    const moi: any[] = [];
+    ds.forEach((t: any) => {
+        // ten admin la cua tai khoan mau, tai khoan admin tu dang ky o ban cu bi thay bang tai khoan mau
+        if (!t.vaiTro && t.tenDangNhap.toLowerCase() === taiKhoanAdmin.tenDangNhap) return;
+        moi.push({ ...t, vaiTro: t.vaiTro || 'thanhVien' });
+    });
+    if (!moi.some((t) => t.tenDangNhap.toLowerCase() === taiKhoanAdmin.tenDangNhap)) {
+        moi.push(taiKhoanAdmin);
+    }
+    return moi;
+};
+
+// phien dang nhap cu chua co vaiTro thi coi la thanhVien
+const layNguoiDung = () => {
+    const nd = docLS('nguoiDung', null);
+    if (nd && !nd.vaiTro) return { ...nd, vaiTro: 'thanhVien' };
+    return nd;
+};
+
 const initialState = {
-    // tai khoan mau, trung ten voi thanh vien trong walletSlice de header 2 ben cung ten
-    dsTaiKhoan: docLS('dsTaiKhoan', [
-        { hoTen: 'NHÂN TRƯƠNG', tenDangNhap: 'nhantruong', email: 'nhannhd1004@gmail.com', matKhau: '123456' },
-    ]),
-    nguoiDung: docLS('nguoiDung', null),
+    dsTaiKhoan: layDsTaiKhoan(),
+    nguoiDung: layNguoiDung(),
 };
 
 const authSlice = createSlice({
@@ -53,20 +76,21 @@ const authSlice = createSlice({
         dangKy: (state, action: PayloadAction<any>) => {
             const tk = action.payload;
             if (trungTenDN(state.dsTaiKhoan, tk.tenDangNhap) || trungEmail(state.dsTaiKhoan, tk.email)) return;
-            state.dsTaiKhoan.push(tk);
+            // tai khoan dang ky moi luon la thanhVien, khong cho tu chon vai tro
+            state.dsTaiKhoan.push({ ...tk, vaiTro: 'thanhVien' });
             ghiLS('dsTaiKhoan', state.dsTaiKhoan);
         },
         dangNhap: (state, action: PayloadAction<any>) => {
             const { tk, mk } = action.payload;
             if (loiDangNhap(state.dsTaiKhoan, tk, mk)) return;
             const t = timTK(state.dsTaiKhoan, tk);
-            state.nguoiDung = { hoTen: t.hoTen, tenDangNhap: t.tenDangNhap, email: t.email, loai: 'tai-khoan' };
+            state.nguoiDung = { hoTen: t.hoTen, tenDangNhap: t.tenDangNhap, email: t.email, vaiTro: t.vaiTro, loai: 'tai-khoan' };
             ghiLS('nguoiDung', state.nguoiDung);
         },
         // dang nhap google / facebook: bam la vao luon
         dangNhapMXH: (state, action: PayloadAction<string>) => {
             const ten = action.payload;
-            state.nguoiDung = { hoTen: 'Người dùng ' + ten, tenDangNhap: ten.toLowerCase() + '_user', email: '', loai: ten.toLowerCase() };
+            state.nguoiDung = { hoTen: 'Người dùng ' + ten, tenDangNhap: ten.toLowerCase() + '_user', email: '', vaiTro: 'thanhVien', loai: ten.toLowerCase() };
             ghiLS('nguoiDung', state.nguoiDung);
         },
         datLaiMatKhau: (state, action: PayloadAction<any>) => {
