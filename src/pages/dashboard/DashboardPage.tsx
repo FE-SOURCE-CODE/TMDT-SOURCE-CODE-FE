@@ -7,6 +7,15 @@ function DashboardPage() {
   const soDu = wallet?.soDu || { taiKhoan: 0, tamGiu: 0, khaDung: 0 };
   const thongKe = wallet?.thongKe || { codeUpload: 0, codeDaBan: 0, danhGia: '0/5' };
   const daCapNhatSdt = wallet?.daCapNhatSdt || false;
+  const codeDaMua = wallet?.codeDaMua || [];
+
+  // dem so luot da danh gia
+  let soDanhGia = 0;
+  for (let i = 0; i < codeDaMua.length; i++) {
+    if (codeDaMua[i].soSao && codeDaMua[i].soSao > 0) {
+      soDanhGia++;
+    }
+  }
 
   return (
     <div className="dashboard-content">
@@ -93,7 +102,7 @@ function DashboardPage() {
                 <i className="bi bi-star-fill fs-1 opacity-75"></i>
                 <div className="text-end">
                   <div className="stat-number">{thongKe.danhGia}</div>
-                  <div className="stat-label">Đánh giá (0)</div>
+                  <div className="stat-label">Đánh giá ({soDanhGia})</div>
                 </div>
               </div>
             </div>
