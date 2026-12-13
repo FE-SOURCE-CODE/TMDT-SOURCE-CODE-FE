@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Routes, Route, Link, Navigate } from 'react-router-dom';
+import { Routes, Route, Link, Navigate, useLocation } from 'react-router-dom';
 import DashboardSidebar from './components/DashboardSidebar';
 import DashboardPage from './pages/dashboard/DashboardPage';
 import DepositHistoryPage from './pages/deposit/DepositHistoryPage';
@@ -17,6 +17,9 @@ import AdminCustomerCodesPage from './pages/admin/AdminCustomerCodesPage';
 
 function App() {
   const [showDepositModal, setShowDepositModal] = useState(false);
+  const location = useLocation();
+
+  const laTrangChiTiet = location.pathname.startsWith('/code/') || location.pathname.startsWith('/detail/');
 
   return (
     <div className="app-container bg-light min-vh-100">
@@ -67,11 +70,13 @@ function App() {
       {/* chia 2 cot: sidebar trai va noi dung phai */}
       <div className="container-fluid px-3 px-md-4 py-3">
         <div className="row g-3">
-          <div className="col-lg-3 col-xl-2">
-            <DashboardSidebar />
-          </div>
+          {!laTrangChiTiet && (
+            <div className="col-lg-3 col-xl-2">
+              <DashboardSidebar />
+            </div>
+          )}
 
-          <div className="col-lg-9 col-xl-10">
+          <div className={laTrangChiTiet ? 'col-12' : 'col-lg-9 col-xl-10'}>
             <Routes>
               <Route path="/" element={<Navigate to="/dashboard" replace />} />
               <Route path="/dashboard" element={<DashboardPage />} />
