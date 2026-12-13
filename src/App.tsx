@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Routes, Route, Link, Navigate } from 'react-router-dom';
+import { Routes, Route, Link, Navigate, useLocation } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import DashboardSidebar from './components/DashboardSidebar';
 import DashboardPage from './pages/dashboard/DashboardPage';
@@ -15,12 +15,22 @@ import MyUploadsPage from './pages/seller/MyUploadsPage';
 import SalesRevenuePage from './pages/seller/SalesRevenuePage';
 import AdminStatsPage from './pages/admin/AdminStatsPage';
 import AdminProductsPage from './pages/admin/AdminProductsPage';
+import AdminCustomersPage from './pages/admin/AdminCustomersPage';
+import AdminCustomerDetailPage from './pages/admin/AdminCustomerDetailPage';
+import AdminCustomerCodesPage from './pages/admin/AdminCustomerCodesPage';
 
 function App() {
   const [showDepositModal, setShowDepositModal] = useState(false);
   const wallet = useSelector((state: any) => state?.wallet);
   const badges = wallet?.badges || { thongBao: 0, binhLuan: 0 };
   const hoTen = wallet?.thanhVien?.hoTen || 'Nhân Trương';
+  const location = useLocation();
+
+  const laTrangChiTiet = location.pathname.startsWith('/code/') || location.pathname.startsWith('/detail/');
+
+  // chi tai khoan admin moi vao duoc cac trang quan tri
+  const nguoiDung = useSelector((state: any) => state?.auth?.nguoiDung);
+  const laAdmin = nguoiDung?.vaiTro === 'admin';
 
   return (
     <div className="app-container bg-light min-vh-100">
@@ -71,11 +81,13 @@ function App() {
       {/* chia 2 cot: sidebar trai va noi dung phai */}
       <div className="container-fluid px-3 px-md-4 py-3">
         <div className="row g-3">
-          <div className="col-lg-3 col-xl-2">
-            <DashboardSidebar />
-          </div>
+          {!laTrangChiTiet && (
+            <div className="col-lg-3 col-xl-2">
+              <DashboardSidebar />
+            </div>
+          )}
 
-          <div className="col-lg-9 col-xl-10">
+          <div className={laTrangChiTiet ? 'col-12' : 'col-lg-9 col-xl-10'}>
             <Routes>
               <Route path="/" element={<Navigate to="/dashboard" replace />} />
               <Route path="/dashboard" element={<DashboardPage />} />
@@ -89,8 +101,11 @@ function App() {
               <Route path="/dashboard/dang-ban" element={<UploadCodePage />} />
               <Route path="/dashboard/code-upload" element={<MyUploadsPage />} />
               <Route path="/dashboard/doanh-thu" element={<SalesRevenuePage />} />
-              <Route path="/dashboard/quan-tri/thong-ke" element={<AdminStatsPage />} />
-              <Route path="/dashboard/quan-tri/san-pham" element={<AdminProductsPage />} />
+              <Route path="/dashboard/quan-tri/thong-ke" element={laAdmin ? <AdminStatsPage /> : <Navigate to="/dang-nhap" replace />} />
+              <Route path="/dashboard/quan-tri/san-pham" element={laAdmin ? <AdminProductsPage /> : <Navigate to="/dang-nhap" replace />} />
+              <Route path="/dashboard/quan-tri/khach-hang" element={laAdmin ? <AdminCustomersPage /> : <Navigate to="/dang-nhap" replace />} />
+              <Route path="/dashboard/quan-tri/khach-hang/:maThanhVien" element={laAdmin ? <AdminCustomerDetailPage /> : <Navigate to="/dang-nhap" replace />} />
+              <Route path="/dashboard/quan-tri/khach-hang/:maThanhVien/code-dang-ban" element={laAdmin ? <AdminCustomerCodesPage /> : <Navigate to="/dang-nhap" replace />} />
               <Route path="*" element={<Navigate to="/dashboard" replace />} />
             </Routes>
           </div>
