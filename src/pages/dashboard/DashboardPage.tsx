@@ -3,11 +3,28 @@ import { useSelector } from 'react-redux';
 
 function DashboardPage() {
   const wallet = useSelector((state: any) => state?.wallet);
+  const nguoiDung = useSelector((state: any) => state?.auth?.nguoiDung);
   const thanhVien = wallet?.thanhVien || { hoTen: 'NHÂN TRƯƠNG', maThanhVien: 'tco185101', email: 'nhannhd1004@gmail.com', sdt: '' };
+  const tenHienThi = nguoiDung?.hoTen || thanhVien.hoTen;
+  const emailHienThi = nguoiDung?.email || thanhVien.email;
+  const maHienThi = !nguoiDung || nguoiDung.tenDangNhap === 'nhantruong' ? thanhVien.maThanhVien : nguoiDung.tenDangNhap;
   const soDu = wallet?.soDu || { taiKhoan: 0, tamGiu: 0, khaDung: 0 };
   const thongKe = wallet?.thongKe || { codeUpload: 0, codeDaBan: 0, danhGia: '0/5' };
   const daCapNhatSdt = wallet?.daCapNhatSdt || false;
   const codeDaMua = wallet?.codeDaMua || [];
+  const lichSuBan = useSelector((state: any) => state?.seller?.lichSuBan || []);
+
+  // lay toi da 3 binh luan / danh gia gan nhat
+  const dsBinhLuanMoi: any[] = [];
+  for (let i = 0; i < codeDaMua.length; i++) {
+    if (codeDaMua[i].nhanXet) {
+      dsBinhLuanMoi.push(codeDaMua[i]);
+      if (dsBinhLuanMoi.length >= 3) break;
+    }
+  }
+
+  // lay toi da 3 giao dich ban code gan nhat
+  const dsBanGanNhat = lichSuBan.slice(0, 3);
 
   // dem so luot da danh gia
   let soDanhGia = 0;
@@ -51,18 +68,18 @@ function DashboardPage() {
         {/* thong tin ca nhan */}
         <div className="col-lg-4">
           <div className="card shadow-sm border-0 h-100 text-center p-3">
-            <h6 className="fw-bold text-danger mb-2">{thanhVien.hoTen}</h6>
+            <h6 className="fw-bold text-danger mb-2">{tenHienThi}</h6>
             <div className="avatar-large">
               <i className="bi bi-person-fill"></i>
             </div>
             
             <div className="mt-2 small">
               <div className="text-muted">MÃ THÀNH VIÊN</div>
-              <div className="fw-bold text-success fs-5">{thanhVien.maThanhVien}</div>
+              <div className="fw-bold text-success fs-5">{maHienThi}</div>
             </div>
 
             <div className="small text-muted mt-2">
-              <div>{thanhVien.email}</div>
+              <div>{emailHienThi}</div>
               <div>SĐT: <span className="text-secondary">{thanhVien.sdt || '(Chưa cập nhật)'}</span></div>
             </div>
 
@@ -146,13 +163,27 @@ function DashboardPage() {
           <div className="card shadow-sm border-0">
             <div className="card-header bg-white d-flex justify-content-between align-items-center py-2">
               <span className="fw-bold small text-uppercase">Bình luận mới nhất</span>
-              <Link to="/dashboard" className="btn btn-outline-danger btn-sm py-0 px-2 rounded-pill btn-all">
+              <Link to="/dashboard/binh-luan" className="btn btn-outline-danger btn-sm py-0 px-2 rounded-pill btn-all">
                 Xem tất cả »
               </Link>
             </div>
-            <div className="card-body text-center text-muted py-4 small">
-              Chưa có bình luận nào
-            </div>
+            {dsBinhLuanMoi.length === 0 ? (
+              <div className="card-body text-center text-muted py-4 small">
+                Chưa có bình luận nào
+              </div>
+            ) : (
+              <div className="list-group list-group-flush small">
+                {dsBinhLuanMoi.map((item) => (
+                  <div key={item.id} className="list-group-item px-3 py-2">
+                    <div className="fw-semibold text-truncate">{item.tenCode}</div>
+                    <div className="text-muted text-truncate">
+                      <span className="text-warning me-1">{item.soSao}★</span>
+                      {item.nhanXet}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
 
@@ -160,13 +191,27 @@ function DashboardPage() {
           <div className="card shadow-sm border-0">
             <div className="card-header bg-white d-flex justify-content-between align-items-center py-2">
               <span className="fw-bold small text-uppercase">Code đã bán gần nhất</span>
-              <Link to="/dashboard" className="btn btn-outline-danger btn-sm py-0 px-2 rounded-pill btn-all">
+              <Link to="/dashboard/doanh-thu" className="btn btn-outline-danger btn-sm py-0 px-2 rounded-pill btn-all">
                 Xem tất cả »
               </Link>
             </div>
-            <div className="card-body text-center text-muted py-4 small">
-              Chưa có giao dịch bán code nào
-            </div>
+            {dsBanGanNhat.length === 0 ? (
+              <div className="card-body text-center text-muted py-4 small">
+                Chưa có giao dịch bán code nào
+              </div>
+            ) : (
+              <div className="list-group list-group-flush small">
+                {dsBanGanNhat.map((item: any, idx: number) => (
+                  <div key={idx} className="list-group-item d-flex justify-content-between align-items-center px-3 py-2">
+                    <div className="text-truncate me-2">
+                      <div className="fw-semibold text-truncate">{item.tenCode}</div>
+                      <div className="text-muted">{item.ngayBan}</div>
+                    </div>
+                    <span className="fw-bold text-success text-nowrap">{Number(item.phiTai || 0).toLocaleString()}đ</span>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </div>

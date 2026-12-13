@@ -23,6 +23,26 @@ const initialState = {
     binhLuan: 1,
   },
   daCapNhatSdt: false,
+  dsThongBao: [
+    {
+      id: 'TB1002',
+      thoiGian: '2026-10-27 14:20:10',
+      loai: 'giaoDich',
+      tieuDe: 'Nạp tiền thành công',
+      noiDung: 'Bạn đã nạp thành công 200.000đ qua VietQR Ngân hàng (CODE_tco185101_NAP200K).',
+      duongDan: '/dashboard/lich-su-nap',
+      daXem: false,
+    },
+    {
+      id: 'TB1001',
+      thoiGian: '2026-10-24 08:00:00',
+      loai: 'heThong',
+      tieuDe: 'Chào mừng thành viên mới',
+      noiDung: 'Chào mừng bạn đến với sàn source code CODE. Hãy cập nhật số điện thoại để bảo mật tài khoản.',
+      duongDan: '/dashboard/thong-tin',
+      daXem: false,
+    },
+  ],
   lichSuNapTien: [
     {
       id: 'GD1001',
@@ -188,6 +208,17 @@ const walletSlice = createSlice({
         maGiaoDich: maGD,
         trangThai: 'Thành công',
       });
+
+      state.dsThongBao.unshift({
+        id: 'TB' + Date.now(),
+        thoiGian: ngayTao,
+        loai: 'giaoDich',
+        tieuDe: 'Nạp tiền thành công',
+        noiDung: 'Bạn đã nạp thành công ' + action.payload.toLocaleString() + 'đ qua VietQR Ngân hàng (' + maGD + ').',
+        duongDan: '/dashboard/lich-su-nap',
+        daXem: false,
+      });
+      state.badges.thongBao += 1;
     },
     // cap nhat so dien thoai
     capNhatSdt: (state, action: PayloadAction<string>) => {
@@ -221,6 +252,19 @@ const walletSlice = createSlice({
       state.soDu.khaDung -= action.payload.phiTai;
       state.soDu.taiKhoan -= action.payload.phiTai;
       state.codeDaMua.unshift(action.payload);
+
+      const d = new Date();
+      const ngayTao = d.toLocaleDateString('vi-VN') + ' ' + d.toLocaleTimeString('vi-VN');
+      state.dsThongBao.unshift({
+        id: 'TB' + Date.now(),
+        thoiGian: ngayTao,
+        loai: 'giaoDich',
+        tieuDe: 'Mua source code thành công',
+        noiDung: 'Bạn đã mua "' + (action.payload.tenCode || 'Source code') + '" với giá ' + Number(action.payload.phiTai || 0).toLocaleString() + 'đ.',
+        duongDan: '/dashboard/code-da-mua',
+        daXem: false,
+      });
+      state.badges.thongBao += 1;
     },
     // tao yeu cau rut tien va tru tien kha dung
     rutTien: (state, action: PayloadAction<any>) => {
@@ -240,6 +284,17 @@ const walletSlice = createSlice({
         soTien: soTien,
         trangThai: 'Chờ duyệt',
       });
+
+      state.dsThongBao.unshift({
+        id: 'TB' + Date.now(),
+        thoiGian: ngayTao,
+        loai: 'giaoDich',
+        tieuDe: 'Tạo yêu cầu rút tiền',
+        noiDung: 'Yêu cầu rút ' + Number(soTien || 0).toLocaleString() + 'đ về ' + nganHang + ' đang chờ duyệt.',
+        duongDan: '/dashboard/rut-tien',
+        daXem: false,
+      });
+      state.badges.thongBao += 1;
     },
     // huy yeu cau rut tien dang cho duyet va hoan tien lai vi
     huyRutTien: (state, action: PayloadAction<string>) => {
@@ -248,6 +303,19 @@ const walletSlice = createSlice({
           state.lichSuRutTien[i].trangThai = 'Đã hủy';
           state.soDu.khaDung += state.lichSuRutTien[i].soTien;
           state.soDu.taiKhoan += state.lichSuRutTien[i].soTien;
+
+          const d = new Date();
+          const ngayTao = d.toLocaleDateString('vi-VN') + ' ' + d.toLocaleTimeString('vi-VN');
+          state.dsThongBao.unshift({
+            id: 'TB' + Date.now(),
+            thoiGian: ngayTao,
+            loai: 'giaoDich',
+            tieuDe: 'Hủy yêu cầu rút tiền',
+            noiDung: 'Đã hủy yêu cầu rút ' + Number(state.lichSuRutTien[i].soTien || 0).toLocaleString() + 'đ và hoàn tiền vào ví.',
+            duongDan: '/dashboard/rut-tien',
+            daXem: false,
+          });
+          state.badges.thongBao += 1;
           break;
         }
       }
@@ -262,8 +330,55 @@ const walletSlice = createSlice({
       }
       state.codeYeuThich = dsMoi;
     },
+    // danh dau 1 thong bao la da xem
+    danhDauDaXem: (state, action: PayloadAction<string>) => {
+      let chuaXem = 0;
+      for (let i = 0; i < state.dsThongBao.length; i++) {
+        if (state.dsThongBao[i].id === action.payload) {
+          state.dsThongBao[i].daXem = true;
+        }
+        if (!state.dsThongBao[i].daXem) {
+          chuaXem++;
+        }
+      }
+      state.badges.thongBao = chuaXem;
+    },
+    // danh dau tat ca thong bao la da xem
+    danhDauTatCaDaXem: (state) => {
+      for (let i = 0; i < state.dsThongBao.length; i++) {
+        state.dsThongBao[i].daXem = true;
+      }
+      state.badges.thongBao = 0;
+    },
+    // xoa 1 thong bao khoi danh sach
+    xoaThongBao: (state, action: PayloadAction<string>) => {
+      const dsMoi = [];
+      let chuaXem = 0;
+      for (let i = 0; i < state.dsThongBao.length; i++) {
+        if (state.dsThongBao[i].id !== action.payload) {
+          dsMoi.push(state.dsThongBao[i]);
+          if (!state.dsThongBao[i].daXem) {
+            chuaXem++;
+          }
+        }
+      }
+      state.dsThongBao = dsMoi;
+      state.badges.thongBao = chuaXem;
+    },
   },
 });
 
-export const { napTien, capNhatSdt, capNhatThongTin, danhGiaCode, muaCode, rutTien, huyRutTien, boYeuThich } = walletSlice.actions;
+export const {
+  napTien,
+  capNhatSdt,
+  capNhatThongTin,
+  danhGiaCode,
+  muaCode,
+  rutTien,
+  huyRutTien,
+  boYeuThich,
+  danhDauDaXem,
+  danhDauTatCaDaXem,
+  xoaThongBao,
+} = walletSlice.actions;
 export default walletSlice.reducer;

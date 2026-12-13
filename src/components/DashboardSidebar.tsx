@@ -27,7 +27,7 @@ function DashboardSidebar() {
         <div className="avatar-box">
           <i className="bi bi-person-fill"></i>
         </div>
-        <h6 className="fw-bold mb-1 text-danger">{thanhVien.hoTen}</h6>
+        <h6 className="fw-bold mb-1 text-danger">{nguoiDung?.hoTen || thanhVien.hoTen}</h6>
         <div className="small text-start mt-2 px-2">
           <div className="d-flex justify-content-between">
             <span className="text-muted">Tài khoản:</span>
@@ -63,8 +63,8 @@ function DashboardSidebar() {
           </div>
           <div className="list-group list-group-flush small">
             <Link
-              to="/dashboard"
-              className={'list-group-item list-group-item-action d-flex align-items-center justify-content-between border-0 px-2 py-2' + isActive('/dashboard')}
+              to="/dashboard/thong-bao"
+              className={'list-group-item list-group-item-action d-flex align-items-center justify-content-between border-0 px-2 py-2' + isActive('/dashboard/thong-bao')}
               onClick={() => setMoMenu(false)}
             >
               <div className="d-flex align-items-center">

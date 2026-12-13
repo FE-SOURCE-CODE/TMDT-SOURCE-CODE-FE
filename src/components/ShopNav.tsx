@@ -1,12 +1,8 @@
 import { useState } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { useSelector, useDispatch } from 'react-redux';
-import { dangXuat } from '../store/slices/authSlice';
+import { NavLink, useNavigate } from 'react-router-dom';
 
 function ShopNav() {
     const nav = useNavigate();
-    const dispatch = useDispatch();
-    const nd = useSelector((state: any) => state?.auth?.nguoiDung);
     const [kw, setKw] = useState('');
 
     const timKiem = (e: any) => {
@@ -15,11 +11,6 @@ function ShopNav() {
         if (!k) return;
         const che = /^(tc)?[0-9]+$/i.test(k) ? 'ma' : 'tu-khoa';
         nav('/tim-kiem?q=' + encodeURIComponent(k) + '&che=' + che);
-    };
-
-    const thoat = () => {
-        dispatch(dangXuat());
-        nav('/dang-nhap');
     };
 
     const cls = ({ isActive }: any) => (isActive ? 'nav-link fw-bold text-danger' : 'nav-link text-dark');
@@ -51,23 +42,6 @@ function ShopNav() {
                         <i className="bi bi-search"></i>
                     </button>
                 </form>
-
-                <div className="d-flex align-items-center gap-2 ms-auto">
-                    {nd ? (
-                        <>
-              <span className="fw-bold small">
-                <i className="bi bi-person-circle me-1"></i>
-                  {nd.hoTen}
-              </span>
-                            <span className="text-danger small" role="button" onClick={thoat}>[Thoát]</span>
-                        </>
-                    ) : (
-                        <>
-                            <Link to="/dang-nhap" className="btn btn-outline-danger btn-sm fw-bold">Đăng nhập</Link>
-                            <Link to="/dang-ky" className="btn btn-danger btn-sm fw-bold">Đăng ký</Link>
-                        </>
-                    )}
-                </div>
             </div>
         </div>
     );
