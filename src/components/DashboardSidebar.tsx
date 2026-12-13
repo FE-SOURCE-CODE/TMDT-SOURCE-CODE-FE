@@ -7,6 +7,7 @@ function DashboardSidebar() {
   const [moMenu, setMoMenu] = useState(false);
 
   const wallet = useSelector((state: any) => state?.wallet);
+  const nguoiDung = useSelector((state: any) => state?.auth?.nguoiDung);
   const thanhVien = wallet?.thanhVien || { hoTen: 'NHÂN TRƯƠNG' };
   const soDu = wallet?.soDu || { taiKhoan: 0, tamGiu: 0, khaDung: 0 };
   const badges = wallet?.badges || { thongBao: 0, binhLuan: 0 };
@@ -175,26 +176,27 @@ function DashboardSidebar() {
       </div>
 
       {/* quan tri danh cho admin */}
-      <div className="mt-3">
-        <div className="text-muted small fw-bold px-2 mb-2 text-uppercase">
-          Quản trị
-        </div>
-        <div className="list-group list-group-flush small">
-          <Link to="/dashboard/quan-tri/thong-ke" className="list-group-item list-group-item-action d-flex align-items-center border-0 px-2 py-2">
-            <i className="bi bi-bar-chart-fill text-danger me-2 fs-5"></i>
-            <div>
-              <div className="fw-semibold">Thống kê bán hàng</div>
-              <div className="sub-text">Số lượng bán và doanh thu</div>
-            </div>
-          </Link>
+      {nguoiDung?.vaiTro === 'admin' && (
+        <div className="mt-3">
+          <div className="text-muted small fw-bold px-2 mb-2 text-uppercase">
+            Quản trị
+          </div>
+          <div className="list-group list-group-flush small">
+            <Link to="/dashboard/quan-tri/thong-ke" className="list-group-item list-group-item-action d-flex align-items-center border-0 px-2 py-2">
+              <i className="bi bi-bar-chart-fill text-danger me-2 fs-5"></i>
+              <div>
+                <div className="fw-semibold">Thống kê bán hàng</div>
+                <div className="sub-text">Số lượng bán và doanh thu</div>
+              </div>
+            </Link>
 
-          <Link to="/dashboard/quan-tri/san-pham" className="list-group-item list-group-item-action d-flex align-items-center border-0 px-2 py-2">
-            <i className="bi bi-box-seam-fill text-primary me-2 fs-5"></i>
-            <div>
-              <div className="fw-semibold">Quản lý sản phẩm</div>
-              <div className="sub-text">Duyệt và danh sách source code</div>
-            </div>
-          </Link>
+            <Link to="/dashboard/quan-tri/san-pham" className="list-group-item list-group-item-action d-flex align-items-center border-0 px-2 py-2">
+              <i className="bi bi-box-seam-fill text-primary me-2 fs-5"></i>
+              <div>
+                <div className="fw-semibold">Quản lý sản phẩm</div>
+                <div className="sub-text">Duyệt và danh sách source code</div>
+              </div>
+            </Link>
 
           <Link to="/dashboard/quan-tri/khach-hang" className="list-group-item list-group-item-action d-flex align-items-center border-0 px-2 py-2">
             <i className="bi bi-people-fill text-success me-2 fs-5"></i>
@@ -216,7 +218,8 @@ function DashboardSidebar() {
             </div>
           </Link>
         </div>
-      </div>
+        </div>
+      )}
     </div>
   );
 }

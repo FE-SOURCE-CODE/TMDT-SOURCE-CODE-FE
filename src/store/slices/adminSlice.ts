@@ -1,4 +1,4 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import duLieuThanhVien from '../../../public/data/members.json';
 import duLieuLichSuBan from '../../../public/data/sales_history.json';
 
@@ -11,7 +11,16 @@ const initialState = {
 const adminSlice = createSlice({
   name: 'admin',
   initialState,
-  reducers: {},
+  reducers: {
+    // đang hoạt động thì khóa, đang bị khóa thì mở lại
+    doiTrangThaiThanhVien: (state, action: PayloadAction<string>) => {
+      const thanhVien = state.danhSachThanhVien.find((item) => item.maThanhVien === action.payload);
+      if (thanhVien) {
+        thanhVien.trangThai = thanhVien.trangThai === 'Bị khóa' ? 'Hoạt động' : 'Bị khóa';
+      }
+    },
+  },
 });
 
+export const { doiTrangThaiThanhVien } = adminSlice.actions;
 export default adminSlice.reducer;
