@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Routes, Route, Link, Navigate, useLocation } from 'react-router-dom';
+import { useSelector } from 'react-redux';
 import DashboardSidebar from './components/DashboardSidebar';
 import DashboardPage from './pages/dashboard/DashboardPage';
 import DepositHistoryPage from './pages/deposit/DepositHistoryPage';
@@ -20,6 +21,10 @@ function App() {
   const location = useLocation();
 
   const laTrangChiTiet = location.pathname.startsWith('/code/') || location.pathname.startsWith('/detail/');
+
+  // chi tai khoan admin moi vao duoc cac trang quan tri
+  const nguoiDung = useSelector((state: any) => state?.auth?.nguoiDung);
+  const laAdmin = nguoiDung?.vaiTro === 'admin';
 
   return (
     <div className="app-container bg-light min-vh-100">
@@ -87,11 +92,11 @@ function App() {
               <Route path="/dashboard/dang-ban" element={<UploadCodePage />} />
               <Route path="/dashboard/code-upload" element={<MyUploadsPage />} />
               <Route path="/dashboard/doanh-thu" element={<SalesRevenuePage />} />
-              <Route path="/dashboard/quan-tri/thong-ke" element={<AdminStatsPage />} />
-              <Route path="/dashboard/quan-tri/san-pham" element={<AdminProductsPage />} />
-              <Route path="/dashboard/quan-tri/khach-hang" element={<AdminCustomersPage />} />
-              <Route path="/dashboard/quan-tri/khach-hang/:maThanhVien" element={<AdminCustomerDetailPage />} />
-              <Route path="/dashboard/quan-tri/khach-hang/:maThanhVien/code-dang-ban" element={<AdminCustomerCodesPage />} />
+              <Route path="/dashboard/quan-tri/thong-ke" element={laAdmin ? <AdminStatsPage /> : <Navigate to="/dang-nhap" replace />} />
+              <Route path="/dashboard/quan-tri/san-pham" element={laAdmin ? <AdminProductsPage /> : <Navigate to="/dang-nhap" replace />} />
+              <Route path="/dashboard/quan-tri/khach-hang" element={laAdmin ? <AdminCustomersPage /> : <Navigate to="/dang-nhap" replace />} />
+              <Route path="/dashboard/quan-tri/khach-hang/:maThanhVien" element={laAdmin ? <AdminCustomerDetailPage /> : <Navigate to="/dang-nhap" replace />} />
+              <Route path="/dashboard/quan-tri/khach-hang/:maThanhVien/code-dang-ban" element={laAdmin ? <AdminCustomerCodesPage /> : <Navigate to="/dang-nhap" replace />} />
               <Route path="*" element={<Navigate to="/dashboard" replace />} />
             </Routes>
           </div>
