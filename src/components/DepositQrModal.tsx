@@ -7,6 +7,7 @@ function DepositQrModal({ isOpen, onClose }: any) {
   const [soTien, setSoTien] = useState(100000);
   const [daCopy, setDaCopy] = useState(false);
   const [daNapXong, setDaNapXong] = useState(false);
+  const [loiSoTien, setLoiSoTien] = useState('');
 
   if (!isOpen) return null;
 
@@ -23,9 +24,10 @@ function DepositQrModal({ isOpen, onClose }: any) {
   // cong tien vao vi qua redux
   const handleXacNhanNap = () => {
     if (soTien <= 0) {
-      alert('Vui lòng nhập số tiền hợp lệ');
+      setLoiSoTien('Vui lòng nhập số tiền hợp lệ');
       return;
     }
+    setLoiSoTien('');
     dispatch(napTien(Number(soTien)));
     setDaNapXong(true);
     setTimeout(() => {
@@ -86,8 +88,14 @@ function DepositQrModal({ isOpen, onClose }: any) {
                     type="number"
                     className="form-control form-control-sm"
                     value={soTien}
-                    onChange={(e) => setSoTien(Number(e.target.value))}
+                    onChange={(e) => {
+                      setSoTien(Number(e.target.value));
+                      setLoiSoTien('');
+                    }}
                   />
+                  <div className="text-danger small mt-1" style={{ display: loiSoTien ? 'block' : 'none' }}>
+                    {loiSoTien}
+                  </div>
                 </div>
 
                 {/* ma qr chuyen khoan */}

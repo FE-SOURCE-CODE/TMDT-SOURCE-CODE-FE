@@ -17,6 +17,7 @@ function PurchasedCodesPage() {
   const [codeDangChon, setCodeDangChon] = useState<any>(null);
   const [soSaoChon, setSoSaoChon] = useState(5);
   const [noiDungDanhGia, setNoiDungDanhGia] = useState('');
+  const [loiDanhGia, setLoiDanhGia] = useState('');
 
   // tinh tong tien mua code va dem so code da danh gia
   let tongChiPhi = 0;
@@ -79,15 +80,17 @@ function PurchasedCodesPage() {
     setCodeDangChon(item);
     setSoSaoChon(item.soSao && item.soSao > 0 ? item.soSao : 5);
     setNoiDungDanhGia(item.nhanXet || '');
+    setLoiDanhGia('');
   };
 
   // luu danh gia vao redux
   const handleLuuDanhGia = () => {
     if (!codeDangChon) return;
     if (!noiDungDanhGia.trim()) {
-      alert('Vui lòng nhập nội dung nhận xét cho source code!');
+      setLoiDanhGia('Vui lòng nhập nội dung nhận xét cho source code!');
       return;
     }
+    setLoiDanhGia('');
 
     dispatch(
       danhGiaCode({
@@ -420,8 +423,14 @@ function PurchasedCodesPage() {
                     className="form-control form-control-sm"
                     placeholder="Nhập đánh giá của bạn về code và sự hỗ trợ của người bán..."
                     value={noiDungDanhGia}
-                    onChange={(e) => setNoiDungDanhGia(e.target.value)}
+                    onChange={(e) => {
+                      setNoiDungDanhGia(e.target.value);
+                      setLoiDanhGia('');
+                    }}
                   ></textarea>
+                  <div className="text-danger small mt-1" style={{ display: loiDanhGia ? 'block' : 'none' }}>
+                    {loiDanhGia}
+                  </div>
                 </div>
               </div>
 

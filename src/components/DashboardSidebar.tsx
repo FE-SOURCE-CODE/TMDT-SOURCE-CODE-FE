@@ -27,7 +27,7 @@ function DashboardSidebar() {
         <div className="avatar-box">
           <i className="bi bi-person-fill"></i>
         </div>
-        <h6 className="fw-bold mb-1 text-danger">{thanhVien.hoTen}</h6>
+        <h6 className="fw-bold mb-1 text-danger">{nguoiDung?.hoTen || thanhVien.hoTen}</h6>
         <div className="small text-start mt-2 px-2">
           <div className="d-flex justify-content-between">
             <span className="text-muted">Tài khoản:</span>
@@ -63,8 +63,8 @@ function DashboardSidebar() {
           </div>
           <div className="list-group list-group-flush small">
             <Link
-              to="/dashboard"
-              className={'list-group-item list-group-item-action d-flex align-items-center justify-content-between border-0 px-2 py-2' + isActive('/dashboard')}
+              to="/dashboard/thong-bao"
+              className={'list-group-item list-group-item-action d-flex align-items-center justify-content-between border-0 px-2 py-2' + isActive('/dashboard/thong-bao')}
               onClick={() => setMoMenu(false)}
             >
               <div className="d-flex align-items-center">
@@ -78,8 +78,8 @@ function DashboardSidebar() {
             </Link>
 
             <Link
-              to="/dashboard"
-              className="list-group-item list-group-item-action d-flex align-items-center justify-content-between border-0 px-2 py-2"
+              to="/dashboard/binh-luan"
+              className={'list-group-item list-group-item-action d-flex align-items-center justify-content-between border-0 px-2 py-2' + isActive('/dashboard/binh-luan')}
               onClick={() => setMoMenu(false)}
             >
               <div className="d-flex align-items-center">
@@ -198,14 +198,26 @@ function DashboardSidebar() {
               </div>
             </Link>
 
-            <Link to="/dashboard/quan-tri/khach-hang" className="list-group-item list-group-item-action d-flex align-items-center border-0 px-2 py-2">
-              <i className="bi bi-people-fill text-success me-2 fs-5"></i>
-              <div>
-                <div className="fw-semibold">Quản lý khách hàng</div>
-                <div className="sub-text">Thành viên của web</div>
-              </div>
-            </Link>
-          </div>
+          <Link to="/dashboard/quan-tri/khach-hang" className="list-group-item list-group-item-action d-flex align-items-center border-0 px-2 py-2">
+            <i className="bi bi-people-fill text-success me-2 fs-5"></i>
+            <div>
+              <div className="fw-semibold">Quản lý khách hàng</div>
+              <div className="sub-text">Thành viên của web</div>
+            </div>
+          </Link>
+
+          <Link
+            to="/dashboard/quan-tri/binh-luan"
+            className={'list-group-item list-group-item-action d-flex align-items-center border-0 px-2 py-2' + isActive('/dashboard/quan-tri/binh-luan')}
+            onClick={() => setMoMenu(false)}
+          >
+            <i className="bi bi-chat-square-text-fill text-warning me-2 fs-5"></i>
+            <div>
+              <div className="fw-semibold">Quản lý bình luận - đánh giá</div>
+              <div className="sub-text">Bình luận &amp; đánh giá trên web</div>
+            </div>
+          </Link>
+        </div>
         </div>
       )}
     </div>

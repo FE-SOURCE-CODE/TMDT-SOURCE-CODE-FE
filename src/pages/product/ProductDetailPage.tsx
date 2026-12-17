@@ -233,6 +233,11 @@ function ProductDetailPage() {
                 <div>
                   <div className="fw-bold">{tenNguoiBan}</div>
                   <div className="text-muted small">Người bán</div>
+                  {code.maNguoiBan && (
+                    <Link to={'/thanh-vien/' + code.maNguoiBan} className="btn btn-outline-danger btn-sm mt-1 py-0 px-2">
+                      Xem trang
+                    </Link>
+                  )}
                 </div>
               </div>
               <div className="col-4 col-md-2 border-start">
